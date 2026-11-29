@@ -56,7 +56,7 @@ header p{margin:0;color:var(--soft);max-width:70ch}
 <div class="band">
 <header>
   <h1>Validation des shorts</h1>
-  <p>Trois vidéos à relire : s1 SÉANCE v4, la référence que tu as validée, puis s2 et s3 montés avec ce même préréglage (titre en haut au-dessus de la tête, sobre, sans viseur REC). Mets la vidéo en pause à l'endroit voulu, écris ton commentaire : il est rattaché à cet instant. Indique ensuite un statut par vidéo.</p>
+  <p>Version 7 : tes retours du 29 novembre sont appliqués aux trois vidéos. Les versions précédentes et tes commentaires restent accessibles avec les boutons de version. Mets la vidéo en pause à l'endroit voulu, écris ton commentaire : il est rattaché à cet instant. Indique ensuite un statut par vidéo.</p>
   <div id="who">Connexion aux commentaires…</div>
 </header>
 <div class="grid" id="grid"></div>
@@ -65,13 +65,16 @@ header p{margin:0;color:var(--soft);max-width:70ch}
 <script>
 {
 const SHORTS=[
- {id:"s1",name:"SÉANCE",title:"Filme tes séances",ref:true,versions:[
+ {id:"s1",name:"SÉANCE",title:"Filme tes séances",versions:[
+   {v:"v7",date:"29 nov.",file:"review/s1_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, plus de barre ni de @, appel à l'action en DM."},
    {v:"v4",date:"8 nov.",file:"review/s1_v4.mp4",note:"Référence validée par Parfait."},
    {v:"v5",date:"10 nov.",file:null,note:"Variante avec viseur REC, écartée."}]},
  {id:"s2",name:"SILENCE",title:"Ils regardent en silence",versions:[
+   {v:"v7",date:"29 nov.",file:"review/s2_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, appel à l'action : abonne-toi pour la partie 2."},
    {v:"v6",date:"27 nov.",file:"review/s2_v6.mp4",note:"Préréglage s1 v4 appliqué, reflet vert de la peau corrigé."},
    {v:"v5",date:"10 nov.",file:"review/s2_v5.mp4",note:"Version précédente (notification sous le menton)."}]},
  {id:"s3",name:"LÉGITIME",title:"Tu es qui, toi, pour dire ça ?",versions:[
+   {v:"v7",date:"29 nov.",file:"review/s3_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, appel à l'action : commente LÉGITIME pour recevoir la formation."},
    {v:"v6",date:"27 nov.",file:"review/s3_v6.mp4",note:"Préréglage s1 v4 appliqué, reflet vert de la peau corrigé."},
    {v:"v5",date:"10 nov.",file:"review/s3_v5.mp4",note:"Version précédente (brouillon tapé, mot derrière la tête)."}]}
 ];

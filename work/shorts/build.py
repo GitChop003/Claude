@@ -65,12 +65,17 @@ def main(spec_path, words_path, out_dir):
     # Visage mesuré (faces.py) : les éléments vont dans la bande SOUS le visage, sinon en plein écran
     FACES = json.load(open(f"{out_dir}/assets/faces.json")) if os.path.exists(f"{out_dir}/assets/faces.json") else []
     FACES = [o for o in FACES if 250 <= o[2] - o[1] <= 750 and o[1] > 250 and o[2] < 1450]  # fausses détections écartées
-    BAND, FS_TOP = 1170, 760
+    # v7 (retour Parfait) : sous-titres au niveau de la poitrine, mesurés sous le menton ; éléments graphiques dessous
+    _z = lambda y: 730 + (y - 730) * 1.08
+    _chin = sorted(_z(o[2]) for o in FACES)
+    CAP_Y = int(min(1200, max(960, (_chin[int(len(_chin) * .9)] if _chin else 1050) + 90)))
+    BOT = 1500  # bas de la zone utile (au-dessus du masque Instagram)
+    BAND, FS_TOP = CAP_Y + 150, 760  # place pour une légende sur 2 lignes
     bj = f"{out_dir}/assets/band.json"
-    if not os.path.exists(bj) and os.path.exists(f"{out_dir}/assets/cut.mp4"):
+    if os.path.exists(f"{out_dir}/assets/cut.mp4"):  # v7 : luminosité mesurée dans la nouvelle bande (sous les sous-titres)
         import subprocess, numpy as np
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{out_dir}/assets/cut.mp4", "-vf", "fps=0.5,scale=108:192,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
-        a = np.frombuffer(raw, np.uint8).reshape(-1, 192, 108)[:, 115:140, 7:94] / 255
+        a = np.frombuffer(raw, np.uint8).reshape(-1, 192, 108)[:, BAND // 10:min(150, BAND // 10 + 22), 7:94] / 255
         json.dump({"luma": round(float(a.mean()), 3)}, open(bj, "w"))
     INK = json.load(open(bj))["luma"] > 0.6 if os.path.exists(bj) else False  # vêtements clairs : texte de la bande à l'encre
     def face_low(a, b):
@@ -81,12 +86,12 @@ def main(spec_path, words_path, out_dir):
         z = sorted(730 + (o[1] - 730) * 1.08 for o in FACES if a - 0.3 <= o[0] <= b + 0.3)
         return z[0] if z else 600
     def low_top(a, b, h, floor):
-        """Haut d'un élément de hauteur h sous le menton mesuré (entre floor et 1395 - h)."""
-        return int(min(max(floor, face_low(a, b) + 25), 1395 - h))
+        """Haut d'un élément de hauteur h sous le menton mesuré (entre floor et BOT - h)."""
+        return int(min(max(floor, face_low(a, b) + 25), BOT - h))
     def place(a, b, h_needed=225):
         """Renvoie (top, plein_écran) : sous le visage, sinon au-dessus de la tête, sinon écran assombri."""
         top = max(BAND, int(face_low(a, b) + 25))
-        if top + h_needed <= 1400: return top, False
+        if top + h_needed <= BOT: return top, False
         ft = face_high(a, b)
         if ft - 40 - 262 >= h_needed: return int(ft - 40 - h_needed), False
         fsw.append((a, b)); return BAND, True
@@ -99,9 +104,20 @@ def main(spec_path, words_path, out_dir):
     # punch-in : à une coupe, au plus toutes les 4 s, alterne 1,00 / 1,08
     zoom_js, last, z = [], -9, 1.0
     for t in W["cuts"][:-1]:
-        if t - last >= 4.0 and t > 3.2:
+        if t - last >= 1.2 and t > 1.0:
             z = 1.08 if z == 1.0 else 1.0; last = t
             zoom_js.append(f"tl.set('#vw',{{scale:{z}}},{t:.3f});")
+    # v7 : zoom d'insistance sur les mots importants (au plus 7, espacés de 3 s), chacun avec un souffle discret
+    emph, sfx_html = [], []
+    for w in W["words"]:
+        if norm(w["w"]) in kws and w["s"] > 1.5 and w["s"] < W["dur"] - 3 and all(abs(w["s"] - x) > 3 for x in emph):
+            emph.append(w["s"])
+    for x in sp.get("emph", []): emph.append(at(x))
+    emph = sorted(emph)[:7]
+    for k, x in enumerate(emph):
+        zoom_js.append(f"tl.fromTo('#v',{{scale:1}},{{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false}},{x - 0.12:.3f});"
+                       f"tl.to('#v',{{scale:1,duration:.5,ease:'power2.inOut'}},{x + 1.3:.3f});")
+        sfx_html.append(f'<audio id="zs{k}" data-start="{max(0, x - 0.2):.3f}" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio>')
     fl_html, fl_js = [], []
     for j, f in enumerate(flash):
         ftp = low_top(f["t"], f["t"] + f.get("d", 1.0), 250, 1120)
@@ -328,7 +344,14 @@ def main(spec_path, words_path, out_dir):
     act = sp.get("act", ["À toi de jouer.", "Commence aujourd'hui."])
     ea = int(min(52, 868 / (0.55 * len(act[0])))); eb = int(min(84, 868 / (0.62 * len(act[1]))))
     cta = sp["cta"]; T_END = W["dur"]
-    cta_top = low_top(T_END - 2.7, T_END + 1.7, 200, 1150)
+    ck = sp.get("cta_kind", "comment")
+    cta_lab = sp.get("cta_label", {"comment": "Commente", "dm": "Écris-moi en DM", "follow": "Abonne-toi pour la suite", "message": "Laisse-moi un message"}[ck])
+    _ic = {"comment": '<circle cx="17" cy="17" r="11"/><path d="M25 25l9 9"/>',
+           "dm": '<path d="M5 20L35 6 27 35 19 23z"/><path d="M19 23l16-17"/>',
+           "follow": '<circle cx="20" cy="14" r="7"/><path d="M7 36c1-8 6-12 13-12s12 4 13 12"/>',
+           "message": '<path d="M6 8h28v20H18l-8 7v-7H6z"/>'}[ck]
+    cta_icon = f'<svg class="s" viewBox="0 0 40 40" fill="none" stroke="#001F3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">{_ic}</svg>'
+    cta_top = int(min(BAND, BOT - 200))
     end_top = low_top(T_END + 1.5, T_END + 3.0, 210, 1110)
     obj = sp.get("objection")
     topic_html = (f'<div id="objection" style="opacity:1"><b>OBJECTION :</b> « {esc(obj)} »</div>' if obj else
@@ -378,7 +401,7 @@ def main(spec_path, words_path, out_dir):
 #end .a{{font:600 {ea}px/1.15 Montserrat;color:rgba(255,255,255,.88)}}
 #end .b{{white-space:nowrap;font:900 {eb}px/1.1 Montserrat;letter-spacing:-.02em;color:#fff;margin-top:6px}}
 #end .thread{{height:5px;width:140px;border-radius:3px;background:var(--cyan);margin-top:24px;transform-origin:0 50%}}
-#root{{--cap-y:1408px}}
+#root{{--cap-y:{CAP_Y}px}}
 #hookbg,#sig{{display:none}}
 /* Ouvertures typographiques sur le plan (v4) */
 #hook{{left:72px;right:72px;top:{hook_top}px;color:#fff;text-shadow:0 2px 18px rgba(10,18,32,.45)}}
@@ -480,12 +503,13 @@ def main(spec_path, words_path, out_dir):
   {''.join(ov_html)}
   {''.join(fl_html)}
   {''.join(cap_html)}
-  <div id="ctaw"><div class="lab">Commente</div>
-    <div class="glass white" id="cta"><svg class="s" viewBox="0 0 40 40" fill="none" stroke="#001F3F" stroke-width="4" stroke-linecap="round"><circle cx="17" cy="17" r="11"/><path d="M25 25l9 9"/></svg>
+  <div id="ctaw"><div class="lab">{esc(cta_lab)}</div>
+    <div class="glass white" id="cta">{cta_icon}
       <div class="q"><span id="ctat"></span><span class="cur"></span></div>
       <div class="go"><svg viewBox="0 0 42 42" fill="none" stroke="#001F3F" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21h22M22 11l10 10-10 10"/></svg></div></div></div>
   <div id="end"><div class="in"><div class="a"><span>{esc(act[0])}</span></div><div class="b"><span>{esc(act[1])}</span></div><div class="thread"></div></div></div>
   {reveal_html}
+  {''.join(sfx_html)}
 </div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

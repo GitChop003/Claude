@@ -48,5 +48,14 @@ Réglages hérités des échanges avec la production (novembre 2026). Ils compl�
 - **Carte de fin** : prolongée de 0,7 s après l'image, fondu au noir, pour que la phrase de passage à l'acte se lise.
 - Toujours proscrit : début tout blanc, @the_process.io (y compris à la fin), barre de progression, éléments devant le visage.
 
+## Retours de Parfait (29 novembre, v7) : sur s1 v4, s2 v6, s3 v6
+- Le préréglage s1 v4 (titre en haut au-dessus de la tête, sobre, sans accroche gadget) est jugé meilleur : c'est la base.
+- **Sous-titres au milieu, au niveau de la poitrine** : position mesurée sous le menton de chaque vidéo (`CAP_Y`, entre 960 et 1200). Cartes, listes et CTA passent dessous (bande jusqu'à y ≈ 1500), sinon au-dessus de la tête ou sur écran assombri.
+- **Aucune pause ne doit se sentir** : fins de morceaux calées sur la voix réelle (+80 ms), silences de plus de 0,2 s coupés à l'intérieur des phrases (seuil sur l'énergie lissée, respirations comprises). Léger recadrage alterné à chaque coupe pour cacher le saut d'image.
+- **Plus de zooms, aux endroits stratégiques** (mots importants), chacun avec un son discret et cohérent (souffle court) ; les effets sonores existants ont plu.
+- **CTA adapté au contenu**, pas toujours « Commente MOT » : commenter pour recevoir quelque chose (formation), écrire en DM, s'abonner pour la suite (partie 2), laisser un message. On offre des formations et l'accompagnement. Spec : `cta_kind` (comment, dm, follow, message), `cta`, `cta_label`, `act`.
+- Superpositions toujours cohérentes avec ce qui est dit.
+- Rappel : pas de barre de progression, pas de @the_process.io, même à la fin.
+
 ## Livraison
 - Par short : 9:16 (version légère de livraison), 4:5 LinkedIn, couvertures 9:16 et 4:5, titres, 2 accroches alternatives, légende, mot-clé de CTA proposé (à valider par Bognin).

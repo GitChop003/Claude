@@ -11,7 +11,7 @@ Sortie : <out>/cut.mp4 (1080×1920, étalonné, voix -14 LUFS) + <out>/words.jso
 """
 import json, os, subprocess, sys, glob
 
-PAD_IN, PAD_OUT, MAX_GAP = 0.10, 0.16, 0.45
+PAD_IN, PAD_OUT, MAX_GAP = 0.05, 0.08, 0.22  # v7 : pauses > 0,22 s coupées
 ENV = {}
 TAIL = 3.0  # fin : la dernière phrase + 3 s (CTA lisible ~1,7 s, puis carte de fin)
 FILLERS = {"euh", "heu", "hum", "hmm", "bah", "euh,", "heu,"}
@@ -107,6 +107,36 @@ def check_tail(path, words, T):
     if not ok: raise SystemExit("fin de son incorrecte")
 
 
+def split_silences(isls, rms, thr, min_sil=0.20, keep_out=0.07, keep_in=0.05):
+    """v7 : coupe les silences réels (énergie de la voix) de plus de min_sil à l'intérieur d'un îlot.
+    Les horodatages du modèle font durer un mot jusqu'au suivant : les pauses ne se voient qu'au son.
+    On garde 70 ms après la fin de voix et 50 ms avant la reprise : la fin des mots n'est jamais coupée."""
+    import numpy as np
+    sm = np.convolve(rms, np.ones(5) / 5, "same")  # lissé sur 50 ms
+    thr = max(thr, float(np.percentile(rms, 30)))  # respirations et réverbe de la pièce comptent comme pause
+    rms = sm
+    out = []
+    for isl in isls:
+        i0, i1 = int(isl["s"] * 100), int(isl["e"] * 100)
+        runs, k = [], i0
+        while k < i1:
+            if k < len(rms) and rms[k] < thr:
+                j = k
+                while j < i1 and j < len(rms) and rms[j] < thr: j += 1
+                if (j - k) / 100 >= min_sil and k > i0 and j < i1: runs.append((k / 100, j / 100))
+                k = j
+            else: k += 1
+        segs, s0 = [], isl["s"]
+        for a, b in runs:
+            segs.append((s0, a + keep_out)); s0 = b - keep_in
+        segs.append((s0, isl["e"]))
+        for a, b in segs:
+            ws = [w for w in isl["words"] if a - 0.02 <= w["s"] < b]
+            if ws: out.append({"s": a, "e": b, "words": ws})
+            elif out: out[-1]["e"] = max(out[-1]["e"], min(b, out[-1]["e"]))
+    return out
+
+
 def islands(words, a, b, drops, env=None):
     ws = [w for w in words if w["s"] >= a - 0.05 and w["s"] < b
           and not any(x <= w["s"] < y for x, y in drops)
@@ -129,15 +159,15 @@ def islands(words, a, b, drops, env=None):
             prv = words[k1 - 1]["s"] + 0.25 if k1 > 0 else max(0, first["s"] - 0.4)
             e_real = speech_end(rms, thr, last["s"] + 0.12, min(nxt, last["s"] + 1.1))
             s_real = speech_start(rms, thr, first["s"], max(prv, first["s"] - 0.35))
-            isl["e"] = min(nxt, max(e_real + 0.12, isl["e"] + 0.10))  # jamais plus court qu'avant
-            isl["s"] = max(prv, s_real - 0.06)
+            isl["e"] = min(nxt, max(e_real + 0.08, last["s"] + 0.18))  # v7 : fin calée sur la voix réelle (plus de silence avant la coupe)  # jamais plus court qu'avant
+            isl["s"] = max(prv, s_real - 0.03)
         res = []
         for isl in out:
             if res and isl["s"] <= res[-1]["e"]:
                 res[-1]["e"] = isl["e"]; res[-1]["words"] += isl["words"]
             else:
                 res.append(dict(isl))
-        return res
+        return split_silences(res, rms, thr)
     res = []
     for isl in out:
         s = max(a, isl["s"] - PAD_IN); e = min(b, isl["e"] + PAD_OUT)

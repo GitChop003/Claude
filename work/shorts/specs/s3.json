@@ -172,8 +172,9 @@
   }
  ],
  "act": [
-  "Ton brouillon attend.",
-  "Publie-le aujourd'hui."
+  "Commente « LÉGITIME » :",
+  "je t'envoie la formation."
  ],
- "preset": "s1v4"
+ "preset": "s1v4",
+ "cta_kind": "comment"
 }

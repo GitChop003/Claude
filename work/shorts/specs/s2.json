@@ -86,7 +86,7 @@
    2.0
   ]
  },
- "cta": "SILENCE",
+ "cta": "PARTIE 2",
  "replace_n": [
   [
    "le",
@@ -164,8 +164,10 @@
   }
  ],
  "act": [
-  "Ils te regardent déjà.",
-  "Continue de publier."
+  "La partie 2 arrive.",
+  "Abonne-toi pour la voir."
  ],
- "preset": "s1v4"
+ "preset": "s1v4",
+ "cta_kind": "follow",
+ "cta_label": "Abonne-toi pour la suite"
 }

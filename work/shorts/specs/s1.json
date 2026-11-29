@@ -91,7 +91,8 @@
    "n": 1
   },
   "text": "HOOK",
-  "d": 1.3
+  "d": 1.3,
+  "behind": false
  },
  "opening": "top",
  "enum": [
@@ -137,9 +138,11 @@
    }
   }
  ],
- "vhook": "viewfinder",
  "act": [
-  "À toi de jouer.",
-  "Filme ta prochaine séance."
- ]
+  "Écris « SÉANCE » en DM :",
+  "je t'envoie la formation."
+ ],
+ "preset": "s1v4",
+ "hook_style": "classic",
+ "cta_kind": "dm"
 }
