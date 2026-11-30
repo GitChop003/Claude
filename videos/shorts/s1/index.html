@@ -266,7 +266,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
 .flashc.dark{background:rgba(10,18,32,.66);color:#fff}
 .flashc.dark .in{top:1120px;left:72px;right:140px}
 .flashc.dark .lab{font-size:28px;margin-bottom:18px}
-.flashc.dark .a{font-size:73px;line-height:1.08}
+.flashc.dark .a{font-size:80px;line-height:1.08}
 .flashc.dark .b{font-size:70px;margin-left:56px}
 .flashc.dark .thread{margin:22px 0 0 56px;width:300px}
 .flashc.dark .b{color:var(--cyan)}
@@ -288,9 +288,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
 #end .a,#end .b{overflow:hidden}
 #end .a span,#end .b span{display:block}
 #end .a{font:600 52px/1.15 Montserrat;color:rgba(255,255,255,.88)}
-#end .b{white-space:nowrap;font:900 56px/1.1 Montserrat;letter-spacing:-.02em;color:#fff;margin-top:6px}
+#end .b{white-space:nowrap;font:900 53px/1.1 Montserrat;letter-spacing:-.02em;color:#fff;margin-top:6px}
 #end .thread{height:5px;width:140px;border-radius:3px;background:var(--cyan);margin-top:24px;transform-origin:0 50%}
 #root{--cap-y:1183px}
+.tko{position:absolute;inset:0;opacity:0;display:flex;align-items:center}
+.tko .in{padding:0 84px;width:100%}
+.tko .a{font:600 64px/1.12 Montserrat;color:rgba(255,255,255,.82);min-height:72px}
+.tko .b{font:900 96px/1.06 Montserrat;letter-spacing:-.02em;color:#fff;margin-top:14px;min-height:102px}
+.tko .b .cur{display:inline-block;width:7px;height:84px;background:var(--cyan);margin-left:8px;vertical-align:-8px}
+.tko.lt .a{color:rgba(10,18,32,.7)}.tko.lt .b{color:var(--encre)}.tko.lt .b .cur{background:var(--cyan-p)}
 #hookbg,#sig{display:none}
 /* Ouvertures typographiques sur le plan (v4) */
 #hook{left:72px;right:72px;top:300px;color:#fff;text-shadow:0 2px 18px rgba(10,18,32,.45)}
@@ -379,8 +385,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
 .nb span{font:800 68px/1.05 Montserrat;color:#fff;text-shadow:0 3px 18px rgba(10,18,32,.5)}
 </style></head>
 <body>
-<div id="root" class="pal-n lite ink" data-composition-id="main" data-start="0" data-duration="39.712" data-width="1080" data-height="1920">
-  <div id="vw"><video id="v" data-start="0" data-duration="39.012" data-has-audio="true" src="assets/cut.mp4" playsinline></video></div>
+<div id="root" class="pal-n lite ink" data-composition-id="main" data-start="0" data-duration="37.419" data-width="1080" data-height="1920">
+  <div id="vw"><video id="v" data-start="0" data-duration="36.719" data-has-audio="true" src="assets/cut.mp4" playsinline></video></div>
   <div id="dimfix"></div><div id="dim"></div>
         <div class="ins" id="ins1"><div class="it"><span>Vu.</span> <span class="a">Pas de DM.</span></div>
           <div class="stage">
@@ -440,17 +446,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
   <div id="hookbg"></div>
   <div id="hook" class="top"><div class="l"><span>Plus d&#x27;idées ?</span></div><div class="l c"><span>Filme tes séances.</span></div><div class="rule"></div></div>
   <div id="fsbg"></div>
-  <div id="choc" style="top:380px;font-size:150px"><span>H</span><span>O</span><span>O</span><span>K</span></div>
+  <div id="choc" style="top:348px;font-size:150px"><span>H</span><span>O</span><span>O</span><span>K</span></div>
   <div class="enum-t" id="e0" style="top:305px"><div class="row"><div class="tl-t" id="e0w0"><div class="ic"><svg viewBox="0 0 48 48"><path d="M10 28v-4a14 14 0 0 1 28 0v4"/><rect x="7" y="27" width="7" height="12" rx="3"/><rect x="34" y="27" width="7" height="12" rx="3"/><path d="M38 39c0 4-5 5-9 5"/></svg></div><b>Appels de vente</b></div><div class="tl-t" id="e0w1"><div class="ic"><svg viewBox="0 0 48 48"><circle cx="16" cy="17" r="6"/><circle cx="33" cy="17" r="6"/><path d="M5 38c1-7 6-10 11-10s10 3 11 10M22 38c1-7 6-10 11-10s10 3 11 10"/></svg></div><b>Séances</b></div><div class="tl-t" id="e0w2"><div class="ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="1.5"/></svg></div><b>Deep work</b></div><div class="tl-t" id="e0w3"><div class="ic"><svg viewBox="0 0 48 48"><path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22"/></svg></div><b>Formations</b></div></div></div>
-  <div class="flashc dark" id="f0"><div class="in" style="top:1120px"><div class="lab">la méthode</div><div class="a"><span>1 hook tourné à part,</span></div><div class="b"><span>puis ta séance.</span></div><div class="thread"></div></div></div>
-  <div class="cap" id="c0"><span>filmes</span> <span>déjà</span> <span>beaucoup</span></div><div class="cap" id="c1"><span>tes</span> <span class="kw">séances</span> <span>de</span></div><div class="cap" id="c2"><span>coaching</span> <span>avec</span> <span>élèves.</span></div><div class="cap" id="c3"><span>La</span> <span>meilleure</span> <span>façon</span></div><div class="cap" id="c4"><span>de</span> <span>créer</span> <span>du</span></div><div class="cap" id="c5"><span>contenu</span> <span>à</span> <span class="kw">l&#x27;illimité</span></div><div class="cap" id="c6"><span>aujourd&#x27;hui,</span></div><div class="cap" id="c7"><span>c&#x27;est</span> <span>de</span> <span>profiter</span></div><div class="cap" id="c8"><span>de</span> <span>chaque</span> <span>moment.</span></div><div class="cap" id="c9"><span>appels</span> <span>de</span> <span>vente ?</span></div><div class="cap" id="c10"><span>tes</span> <span>appels</span> <span>de</span></div><div class="cap" id="c11"><span>coaching.</span></div><div class="cap" id="c12"><span>tes</span> <span class="kw">séances</span> <span>de</span></div><div class="cap" id="c13"><span>deep</span> <span>work,</span></div><div class="cap" id="c14"><span>même</span> <span>tes</span> <span class="kw">séances</span></div><div class="cap" id="c15"><span>où</span> <span>tu</span> <span>es</span></div><div class="cap" id="c16"><span>en</span> <span>train</span> <span>de</span></div><div class="cap" id="c17"><span>te</span> <span>former,</span></div><div class="cap" id="c18"><span>toi</span> <span>même</span> <span>Tout</span></div><div class="cap" id="c19"><span>ça,</span></div><div class="cap" id="c20"><span>tu</span> <span>dois</span> <span>le</span></div><div class="cap" id="c21"><span class="kw">filmer</span> <span>et</span> <span>après</span></div><div class="cap" id="c22"><span>tu</span> <span>le</span> <span>documentes.</span></div><div class="cap" id="c23"><span>Ça</span> <span>va</span> <span>énormément</span></div><div class="cap" id="c24"><span>t&#x27;aider.</span></div><div class="cap" id="c25"><span>Maintenant,</span></div><div class="cap" id="c26"><span>il</span> <span>y</span> <span>a</span></div><div class="cap" id="c31"><span>Tu</span> <span>vas</span> <span>découper</span></div><div class="cap" id="c32"><span>les</span> <span>endroits</span> <span>les</span></div><div class="cap" id="c33"><span>plus</span> <span>intéressants,</span></div><div class="cap" id="c34"><span>tu</span> <span>peux</span> <span>une</span></div><div class="cap" id="c35"><span>vidéo</span> <span>pour</span> <span>un</span></div><div class="cap" id="c36"><span class="kw">hook,</span></div><div class="cap" id="c37"><span>juste</span> <span>pour</span> <span>le</span></div><div class="cap" id="c38"><span class="kw">hook</span> <span>et</span> <span>maintenant</span></div><div class="cap" id="c39"><span>tu</span> <span>laisses</span> <span>La</span></div><div class="cap" id="c40"><span>vidéo</span> <span>suivre.</span></div><div class="cap" id="c41"><span>Ça,</span></div><div class="cap" id="c42"><span>c&#x27;est</span> <span>une</span> <span>méthode.</span></div><div class="cap" id="c43"><span>Ou</span> <span>tu</span> <span>peux</span></div><div class="cap" id="c44"><span>juste</span> <span>couper</span> <span>les</span></div><div class="cap" id="c45"><span>bons</span> <span class="kw">moments</span> <span>et</span></div><div class="cap" id="c46"><span>directement</span> <span>laisser.</span></div><div class="cap" id="c47"><span>ça</span> <span>va</span> <span>dépendre</span></div><div class="cap" id="c48"><span>de</span> <span>toi.</span></div>
+  
+  <div class="tko" id="tk0" style="background:#006F84"><div class="in"><div class="a"><span></span></div><div class="b"><span></span><i class="cur"></i></div></div></div>
+  <div class="cap" id="c0"><span>filmes</span> <span>déjà</span> <span>beaucoup</span></div><div class="cap" id="c1"><span>tes</span> <span class="kw">séances</span> <span>de</span></div><div class="cap" id="c2"><span>coaching</span> <span>avec</span> <span>élèves.</span></div><div class="cap" id="c3"><span>La</span> <span>meilleure</span> <span>façon</span></div><div class="cap" id="c4"><span>de</span> <span>créer</span> <span>du</span></div><div class="cap" id="c5"><span>contenu</span> <span>à</span> <span class="kw">l&#x27;illimité</span></div><div class="cap" id="c6"><span>aujourd&#x27;hui,</span></div><div class="cap" id="c7"><span>c&#x27;est</span> <span>de</span> <span>profiter</span></div><div class="cap" id="c8"><span>de</span> <span>chaque</span> <span>moment.</span></div><div class="cap" id="c9"><span>appels</span> <span>de</span> <span>vente ?</span></div><div class="cap" id="c10"><span>tes</span> <span>appels</span> <span>de</span></div><div class="cap" id="c11"><span>coaching.</span></div><div class="cap" id="c12"><span>tes</span> <span class="kw">séances</span> <span>de</span></div><div class="cap" id="c13"><span>deep</span> <span>work,</span></div><div class="cap" id="c14"><span>même</span> <span>tes</span> <span class="kw">séances</span></div><div class="cap" id="c15"><span>où</span> <span>tu</span> <span>es</span></div><div class="cap" id="c16"><span>en</span> <span>train</span> <span>de</span></div><div class="cap" id="c17"><span>te</span> <span>former,</span></div><div class="cap" id="c18"><span>toi</span> <span>même</span> <span>Tout</span></div><div class="cap" id="c19"><span>ça,</span></div><div class="cap" id="c20"><span>tu</span> <span>dois</span> <span>le</span></div><div class="cap" id="c21"><span class="kw">filmer</span> <span>et</span> <span>après</span></div><div class="cap" id="c22"><span>tu</span> <span>le</span> <span>documentes.</span></div><div class="cap" id="c23"><span>Ça</span> <span>va</span> <span>énormément</span></div><div class="cap" id="c24"><span>t&#x27;aider.</span></div><div class="cap" id="c25"><span>Maintenant,</span></div><div class="cap" id="c26"><span>il</span> <span>y</span> <span>a</span></div><div class="cap" id="c31"><span>Tu</span> <span>vas</span> <span>découper</span></div><div class="cap" id="c32"><span>les</span> <span>endroits</span> <span>les</span></div><div class="cap" id="c33"><span>plus</span> <span>intéressants,</span></div><div class="cap" id="c34"><span>tu</span> <span>peux</span> <span>une</span></div><div class="cap" id="c35"><span>vidéo</span> <span>pour</span> <span>un</span></div><div class="cap" id="c36"><span class="kw">hook,</span></div><div class="cap" id="c37"><span>juste</span> <span>pour</span> <span>le</span></div><div class="cap" id="c38"><span class="kw">hook</span> <span>et</span> <span>maintenant</span></div><div class="cap" id="c39"><span>tu</span> <span>laisses</span> <span>La</span></div><div class="cap" id="c40"><span>vidéo</span> <span>suivre.</span></div><div class="cap" id="c41"><span>Ça,</span></div><div class="cap" id="c42"><span>c&#x27;est</span> <span>une</span> <span>méthode.</span></div><div class="cap" id="c43"><span>tu</span> <span>peux</span> <span>juste</span></div><div class="cap" id="c44"><span>couper</span> <span>les</span> <span>bons</span></div><div class="cap" id="c45"><span class="kw">moments</span> <span>et</span> <span>directement</span></div><div class="cap" id="c46"><span>laisser.</span></div><div class="cap" id="c47"><span>ça</span> <span>va</span> <span>dépendre</span></div><div class="cap" id="c48"><span>de</span> <span>toi.</span></div>
   <div id="ctaw"><div class="lab">Écris-moi en DM</div>
     <div class="glass white" id="cta"><svg class="s" viewBox="0 0 40 40" fill="none" stroke="#001F3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20L35 6 27 35 19 23z"/><path d="M19 23l16-17"/></svg>
       <div class="q"><span id="ctat"></span><span class="cur"></span></div>
       <div class="go"><svg viewBox="0 0 42 42" fill="none" stroke="#001F3F" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21h22M22 11l10 10-10 10"/></svg></div></div></div>
-  <div id="end"><div class="in"><div class="a"><span>Écris « SÉANCE » en DM :</span></div><div class="b"><span>je t&#x27;envoie la formation.</span></div><div class="thread"></div></div></div>
-  <audio id="sfx" data-start="28.400" data-duration="0.37" data-volume="0.32" src="assets/kit/reveal.mp3"></audio>
-  <audio id="zs0" data-start="5.004" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs1" data-start="10.782" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs2" data-start="15.646" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs3" data-start="27.160" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio>
+  <div id="end"><div class="in"><div class="a"><span>À toi de jouer.</span></div><div class="b"><span>Filme ta prochaine séance.</span></div><div class="thread"></div></div></div>
+  <audio id="sfx" data-start="26.660" data-duration="0.37" data-volume="0.32" src="assets/kit/reveal.mp3"></audio>
+  <audio id="zs0" data-start="4.681" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs1" data-start="10.132" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs2" data-start="14.721" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs3" data-start="25.564" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="tks0" data-start="19.396" data-duration="1.4" data-volume="0.14" src="assets/kit/typing.mp3"></audio>
 </div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -461,23 +468,25 @@ const tl=gsap.timeline({paused:true});
 function cap(id,a,b){const sp=$$(id+' > span');tl.set(id,{opacity:1},a);
   tl.fromTo(sp,{opacity:0,y:14,filter:'blur(6px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.3,ease:IN,stagger:.07,immediateRender:false},a);
   tl.set(id,{opacity:0},b);}
+function typeIn(sel,w,a,d){const el=$(sel),o={n:0};tl.to(o,{n:w.length,duration:d,ease:'none',onUpdate:()=>{el.textContent=w.slice(0,Math.round(o.n));}},a);}
 function flash(id,a,d){tl.fromTo(id,{opacity:0},{opacity:1,duration:.25,ease:'none',immediateRender:false},a);
   tl.fromTo(id+' .a span,'+id+' .b span',{yPercent:110},{yPercent:0,duration:.6,ease:IN,stagger:.08,immediateRender:false},a);
   tl.fromTo(id+' .thread',{scaleX:0},{scaleX:1,duration:.5,ease:MOVE,immediateRender:false},a+.3);
   tl.to(id,{opacity:0,duration:.25,ease:'none'},a+d);}
 gsap.set(['#ctaw','#end'],{opacity:0});
-/* Ouverture v5 : coup de zoom arrière + accroche visuelle, titre tenu 7.9 s puis disparu (pas de @, pas de barre) */
+/* Ouverture v5 : coup de zoom arrière + accroche visuelle, titre tenu 7.4 s puis disparu (pas de @, pas de barre) */
 tl.fromTo('#vw',{scale:1.16},{scale:1.0,duration:.6,ease:'expo.out',immediateRender:false},0);
 tl.fromTo('#hook .l span',{yPercent:110},{yPercent:0,duration:.7,ease:IN,stagger:.12,immediateRender:false},0.15);
 tl.fromTo('#hook .rule',{scaleX:0},{scaleX:1,duration:.6,ease:MOVE,immediateRender:false},0.55);
-tl.to('#hook .l span',{yPercent:-110,duration:.4,ease:OUT,stagger:.05},7.754);
-tl.to('#hook .rule',{scaleX:0,transformOrigin:'100% 50%',duration:.35,ease:OUT},7.754);
+tl.to('#hook .l span',{yPercent:-110,duration:.4,ease:OUT,stagger:.05},7.278);
+tl.to('#hook .rule',{scaleX:0,transformOrigin:'100% 50%',duration:.35,ease:OUT},7.278);
 
-tl.set('#vw',{scale:1.08},2.858);tl.set('#vw',{scale:1.0},7.660);tl.set('#vw',{scale:1.08},10.408);tl.set('#vw',{scale:1.0},14.942);tl.set('#vw',{scale:1.08},18.992);tl.set('#vw',{scale:1.0},21.462);tl.set('#vw',{scale:1.08},23.272);tl.set('#vw',{scale:1.0},26.372);tl.set('#vw',{scale:1.08},29.852);tl.set('#vw',{scale:1.0},31.092);tl.set('#vw',{scale:1.08},34.902);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},5.084);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},6.504);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},10.862);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},12.282);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},15.726);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},17.146);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},27.240);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},28.660);
-flash('#f0',20.466,2.0);
-(function(){const sp=$$('#choc span'),mid=(sp.length-1)/2;tl.set('#choc',{opacity:1},28.400);tl.fromTo(sp,{opacity:0,x:i=>(mid-i)*18,filter:'blur(10px)'},{opacity:1,x:0,filter:'blur(0px)',duration:.8,ease:IN,immediateRender:false},28.400);tl.to('#choc',{opacity:0,duration:.25},29.450);})();
-tl.fromTo('#e0',{opacity:0,y:60},{opacity:1,y:0,duration:.55,ease:IN,immediateRender:false},7.810);tl.set('#e0 .tl-t',{opacity:.35,scale:.94},7.810);tl.to('#e0w0',{opacity:1,scale:1,duration:.35,ease:IN},8.130);tl.set('#e0w0',{className:'tl-t on'},8.130);tl.to('#e0w1',{opacity:1,scale:1,duration:.35,ease:IN},9.568);tl.set('#e0w1',{className:'tl-t on'},9.568);tl.to('#e0w2',{opacity:1,scale:1,duration:.35,ease:IN},12.502);tl.set('#e0w2',{className:'tl-t on'},12.502);tl.to('#e0w3',{opacity:1,scale:1,duration:.35,ease:IN},14.262);tl.set('#e0w3',{className:'tl-t on'},14.262);tl.to('#e0',{opacity:0,y:-24,duration:D_OUT,ease:OUT},18.406);
-cap('#c0',0.000,0.870);cap('#c1',0.870,1.910);cap('#c2',1.910,3.604);cap('#c3',3.604,4.324);cap('#c4',4.324,4.804);cap('#c5',4.804,5.844);cap('#c6',5.844,6.244);cap('#c7',6.244,6.804);cap('#c8',6.804,7.810);cap('#c9',7.810,8.768);cap('#c10',8.768,9.568);cap('#c11',9.568,10.502);cap('#c12',10.502,12.022);cap('#c13',12.022,12.822);cap('#c14',12.822,13.462);cap('#c15',13.462,13.782);cap('#c16',13.782,14.102);cap('#c17',14.102,14.582);cap('#c18',14.582,15.126);cap('#c19',15.126,15.366);cap('#c20',15.366,15.846);cap('#c21',15.846,16.646);cap('#c22',16.646,17.686);cap('#c23',17.686,18.406);cap('#c24',18.406,19.046);cap('#c25',19.046,19.686);cap('#c26',19.686,20.006);cap('#c31',23.342,24.142);cap('#c32',24.142,24.862);cap('#c33',24.862,25.902);cap('#c34',25.902,26.720);cap('#c35',26.720,27.360);cap('#c36',27.360,27.920);cap('#c37',27.920,28.400);cap('#c38',28.400,29.280);cap('#c39',29.280,30.110);cap('#c40',30.110,31.136);cap('#c41',31.136,31.296);cap('#c42',31.296,32.256);cap('#c43',32.256,32.736);cap('#c44',32.736,33.456);cap('#c45',33.456,34.016);cap('#c46',34.016,35.096);cap('#c47',35.096,35.576);cap('#c48',35.576,36.012);
+tl.set('#vw',{scale:1.08},2.677);tl.set('#vw',{scale:1.0},7.198);tl.set('#vw',{scale:1.08},9.791);tl.set('#vw',{scale:1.0},14.068);tl.set('#vw',{scale:1.08},17.889);tl.set('#vw',{scale:1.0},20.219);tl.set('#vw',{scale:1.08},21.926);tl.set('#vw',{scale:1.0},24.832);tl.set('#vw',{scale:1.08},26.162);tl.set('#vw',{scale:1.0},28.030);tl.set('#vw',{scale:1.08},30.257);tl.set('#vw',{scale:1.0},32.681);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},4.761);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},6.181);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},10.212);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},11.632);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},14.801);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},16.221);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},25.644);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},27.064);
+
+tl.fromTo('#tk0',{opacity:0},{opacity:1,duration:.14,ease:'none',immediateRender:false},19.296);typeIn('#tk0 .a span',"La m\u00e9thode :",19.416,.55);typeIn('#tk0 .b span',"1 hook tourn\u00e9 \u00e0 part. Puis ta s\u00e9ance.",20.046,.7);tl.to('#tk0',{opacity:0,duration:.18,ease:'none'},21.716);
+(function(){const sp=$$('#choc span'),mid=(sp.length-1)/2;tl.set('#choc',{opacity:1},26.660);tl.fromTo(sp,{opacity:0,x:i=>(mid-i)*18,filter:'blur(10px)'},{opacity:1,x:0,filter:'blur(0px)',duration:.8,ease:IN,immediateRender:false},26.660);tl.to('#choc',{opacity:0,duration:.25},27.710);})();
+tl.fromTo('#e0',{opacity:0,y:60},{opacity:1,y:0,duration:.55,ease:IN,immediateRender:false},7.340);tl.set('#e0 .tl-t',{opacity:.35,scale:.94},7.340);tl.to('#e0w0',{opacity:1,scale:1,duration:.35,ease:IN},7.642);tl.set('#e0w0',{className:'tl-t on'},7.642);tl.to('#e0w1',{opacity:1,scale:1,duration:.35,ease:IN},8.998);tl.set('#e0w1',{className:'tl-t on'},8.998);tl.to('#e0w2',{opacity:1,scale:1,duration:.35,ease:IN},11.766);tl.set('#e0w2',{className:'tl-t on'},11.766);tl.to('#e0w3',{opacity:1,scale:1,duration:.35,ease:IN},13.426);tl.set('#e0w3',{className:'tl-t on'},13.426);tl.to('#e0',{opacity:0,y:-24,duration:D_OUT,ease:OUT},17.336);
+cap('#c0',0.000,0.821);cap('#c1',0.821,1.802);cap('#c2',1.802,3.372);cap('#c3',3.372,4.051);cap('#c4',4.051,4.504);cap('#c5',4.504,5.485);cap('#c6',5.485,5.862);cap('#c7',5.862,6.391);cap('#c8',6.391,7.340);cap('#c9',7.340,8.243);cap('#c10',8.243,8.998);cap('#c11',8.998,9.879);cap('#c12',9.879,11.313);cap('#c13',11.313,12.068);cap('#c14',12.068,12.672);cap('#c15',12.672,12.974);cap('#c16',12.974,13.275);cap('#c17',13.275,13.728);cap('#c18',13.728,14.242);cap('#c19',14.242,14.468);cap('#c20',14.468,14.921);cap('#c21',14.921,15.675);cap('#c22',15.675,16.657);cap('#c23',16.657,17.336);cap('#c24',17.336,17.940);cap('#c25',17.940,18.543);cap('#c26',18.543,18.845);cap('#c31',21.992,22.747);cap('#c32',22.747,23.426);cap('#c33',23.426,24.408);cap('#c34',24.408,25.160);cap('#c35',25.160,25.764);cap('#c36',25.764,26.208);cap('#c37',26.208,26.660);cap('#c38',26.660,27.491);cap('#c39',27.491,28.274);cap('#c40',28.274,29.242);cap('#c41',29.242,29.392);cap('#c42',29.392,30.430);cap('#c43',30.430,30.958);cap('#c44',30.958,31.487);cap('#c45',31.487,32.242);cap('#c46',32.242,32.855);cap('#c47',32.855,33.308);cap('#c48',33.308,33.719);
   /* Inserts illustrés */
   INSWIN=[];
   if(cfg.ins){
@@ -522,17 +531,17 @@ cap('#c0',0.000,0.870);cap('#c1',0.870,1.910);cap('#c2',1.910,3.604);cap('#c3',3
   }
 
 /* CTA : barre de recherche dans les 2,6 dernières secondes de parole, puis carte de fin */
-tl.set('#vw',{scale:1.0},33.312);
-tl.to('#dim',{opacity:.12,duration:D_IN},33.312);
-tl.fromTo('#ctaw',{opacity:0,y:60},{opacity:1,y:0,duration:.6,ease:IN,immediateRender:false},33.362);
-(function(){const el=$('#ctat'),w="S\u00c9ANCE",o={n:0};tl.to(o,{n:w.length,duration:1.1,ease:'none',onUpdate:()=>{el.textContent=w.slice(0,Math.round(o.n));}},33.912);})();
-tl.to('#cta .go',{scale:.88,duration:.12},36.412);tl.to('#cta .go',{scale:1,duration:.3,ease:IN},36.532);
-tl.to('#ctaw',{opacity:0,duration:D_OUT,ease:OUT},37.662);
-tl.to('#dim',{opacity:.74,duration:.4,ease:IN},37.662);
-tl.to(['#topic','#objection'].filter(s=>$(s)),{opacity:0,duration:.3},37.662);
-tl.set('#end',{opacity:1},37.762);
-tl.fromTo('#end .a span,#end .b span',{yPercent:110},{yPercent:0,duration:.42,ease:IN,stagger:.07,immediateRender:false},37.762);
-tl.fromTo('#end .thread',{scaleX:0},{scaleX:1,duration:.45,ease:MOVE,immediateRender:false},38.012);
-tl.to('#dim',{opacity:1,duration:.55,ease:'power1.in'},38.392);  /* fondu au noir avant la fin de l'image */
+tl.set('#vw',{scale:1.0},31.019);
+tl.to('#dim',{opacity:.12,duration:D_IN},31.019);
+tl.fromTo('#ctaw',{opacity:0,y:60},{opacity:1,y:0,duration:.6,ease:IN,immediateRender:false},31.069);
+(function(){const el=$('#ctat'),w="S\u00c9ANCE",o={n:0};tl.to(o,{n:w.length,duration:1.1,ease:'none',onUpdate:()=>{el.textContent=w.slice(0,Math.round(o.n));}},31.619);})();
+tl.to('#cta .go',{scale:.88,duration:.12},34.119);tl.to('#cta .go',{scale:1,duration:.3,ease:IN},34.239);
+tl.to('#ctaw',{opacity:0,duration:D_OUT,ease:OUT},35.369);
+tl.to('#dim',{opacity:.74,duration:.4,ease:IN},35.369);
+tl.to(['#topic','#objection'].filter(s=>$(s)),{opacity:0,duration:.3},35.369);
+tl.set('#end',{opacity:1},35.769);
+tl.fromTo('#end .a span,#end .b span',{yPercent:110},{yPercent:0,duration:.42,ease:IN,stagger:.07,immediateRender:false},35.769);
+tl.fromTo('#end .thread',{scaleX:0},{scaleX:1,duration:.45,ease:MOVE,immediateRender:false},36.019);
+tl.to('#dim',{opacity:1,duration:.55,ease:'power1.in'},36.099);  /* fondu au noir avant la fin de l'image */
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
 </script></body></html>

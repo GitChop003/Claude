@@ -103,12 +103,13 @@ def main(spec_path, words_path, out_dir):
     fw = [(f["t"], f["t"] + f.get("d", 1.0)) for f in flash]
     # punch-in : à une coupe, au plus toutes les 4 s, alterne 1,00 / 1,08
     zoom_js, last, z = [], -9, 1.0
+    sfx_html = []
     for t in W["cuts"][:-1]:
         if t - last >= 1.2 and t > 1.0:
             z = 1.08 if z == 1.0 else 1.0; last = t
             zoom_js.append(f"tl.set('#vw',{{scale:{z}}},{t:.3f});")
     # v7 : zoom d'insistance sur les mots importants (au plus 7, espacés de 3 s), chacun avec un souffle discret
-    emph, sfx_html = [], []
+    emph = []
     for w in W["words"]:
         if norm(w["w"]) in kws and w["s"] > 1.5 and w["s"] < W["dur"] - 3 and all(abs(w["s"] - x) > 3 for x in emph):
             emph.append(w["s"])
@@ -118,6 +119,17 @@ def main(spec_path, words_path, out_dir):
         zoom_js.append(f"tl.fromTo('#v',{{scale:1}},{{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false}},{x - 0.12:.3f});"
                        f"tl.to('#v',{{scale:1,duration:.5,ease:'power2.inOut'}},{x + 1.3:.3f});")
         sfx_html.append(f'<audio id="zs{k}" data-start="{max(0, x - 0.2):.3f}" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio>')
+    to_html, to_js = [], []
+    TOBG = {"nuit": "#001F3F", "cyan": "#006F84", "encre": "#0A1220", "papier": "#F3F4F7"}
+    for j, T in enumerate(sp.get("takeover", [])):
+        tt = at(T["t"]); td = T.get("d", 2.4); bg = T.get("bg", "nuit"); light = bg == "papier"
+        fw.append((tt, tt + td))
+        to_html.append(f'<div class="tko{" lt" if light else ""}" id="tk{j}" style="background:{TOBG[bg]}"><div class="in">'
+                       f'<div class="a"><span></span></div><div class="b"><span></span><i class="cur"></i></div></div></div>')
+        sfx_html.append(f'<audio id="tks{j}" data-start="{tt + 0.1:.3f}" data-duration="1.4" data-volume="0.14" src="assets/kit/typing.mp3"></audio>')
+        to_js.append(f"tl.fromTo('#tk{j}',{{opacity:0}},{{opacity:1,duration:.14,ease:'none',immediateRender:false}},{tt:.3f});"
+                     f"typeIn('#tk{j} .a span',{json.dumps(T['a'])},{tt + 0.12:.3f},.55);typeIn('#tk{j} .b span',{json.dumps(T['b'])},{tt + 0.75:.3f},.7);"
+                     f"tl.to('#tk{j}',{{opacity:0,duration:.18,ease:'none'}},{tt + td - 0.18:.3f});")
     fl_html, fl_js = [], []
     for j, f in enumerate(flash):
         ftp = low_top(f["t"], f["t"] + f.get("d", 1.0), 250, 1120)
@@ -402,6 +414,12 @@ def main(spec_path, words_path, out_dir):
 #end .b{{white-space:nowrap;font:900 {eb}px/1.1 Montserrat;letter-spacing:-.02em;color:#fff;margin-top:6px}}
 #end .thread{{height:5px;width:140px;border-radius:3px;background:var(--cyan);margin-top:24px;transform-origin:0 50%}}
 #root{{--cap-y:{CAP_Y}px}}
+.tko{{position:absolute;inset:0;opacity:0;display:flex;align-items:center}}
+.tko .in{{padding:0 84px;width:100%}}
+.tko .a{{font:600 64px/1.12 Montserrat;color:rgba(255,255,255,.82);min-height:72px}}
+.tko .b{{font:900 96px/1.06 Montserrat;letter-spacing:-.02em;color:#fff;margin-top:14px;min-height:102px}}
+.tko .b .cur{{display:inline-block;width:7px;height:84px;background:var(--cyan);margin-left:8px;vertical-align:-8px}}
+.tko.lt .a{{color:rgba(10,18,32,.7)}}.tko.lt .b{{color:var(--encre)}}.tko.lt .b .cur{{background:var(--cyan-p)}}
 #hookbg,#sig{{display:none}}
 /* Ouvertures typographiques sur le plan (v4) */
 #hook{{left:72px;right:72px;top:{hook_top}px;color:#fff;text-shadow:0 2px 18px rgba(10,18,32,.45)}}
@@ -502,6 +520,7 @@ def main(spec_path, words_path, out_dir):
   {choc_html}
   {''.join(ov_html)}
   {''.join(fl_html)}
+  {''.join(to_html)}
   {''.join(cap_html)}
   <div id="ctaw"><div class="lab">{esc(cta_lab)}</div>
     <div class="glass white" id="cta">{cta_icon}
@@ -520,6 +539,7 @@ const tl=gsap.timeline({{paused:true}});
 function cap(id,a,b){{const sp=$$(id+' > span');tl.set(id,{{opacity:1}},a);
   tl.fromTo(sp,{{opacity:0,y:14,filter:'blur(6px)'}},{{opacity:1,y:0,filter:'blur(0px)',duration:.3,ease:IN,stagger:.07,immediateRender:false}},a);
   tl.set(id,{{opacity:0}},b);}}
+function typeIn(sel,w,a,d){{const el=$(sel),o={{n:0}};tl.to(o,{{n:w.length,duration:d,ease:'none',onUpdate:()=>{{el.textContent=w.slice(0,Math.round(o.n));}}}},a);}}
 function flash(id,a,d){{tl.fromTo(id,{{opacity:0}},{{opacity:1,duration:.25,ease:'none',immediateRender:false}},a);
   tl.fromTo(id+' .a span,'+id+' .b span',{{yPercent:110}},{{yPercent:0,duration:.6,ease:IN,stagger:.08,immediateRender:false}},a);
   tl.fromTo(id+' .thread',{{scaleX:0}},{{scaleX:1,duration:.5,ease:MOVE,immediateRender:false}},a+.3);
@@ -534,6 +554,7 @@ tl.to('#hook .rule',{{scaleX:0,transformOrigin:'100% 50%',duration:.35,ease:OUT}
 {vf_js}
 {''.join(zoom_js)}
 {''.join(fl_js)}
+{''.join(to_js)}
 {choc_js}
 {''.join(ov_js)}
 {''.join(cap_js)}
@@ -547,9 +568,9 @@ tl.to('#cta .go',{{scale:.88,duration:.12}},{T_END+0.4:.3f});tl.to('#cta .go',{{
 tl.to('#ctaw',{{opacity:0,duration:D_OUT,ease:OUT}},{T_END+TAIL-1.35:.3f});
 tl.to('#dim',{{opacity:.74,duration:.4,ease:IN}},{T_END+TAIL-1.35:.3f});
 tl.to(['#topic','#objection'].filter(s=>$(s)),{{opacity:0,duration:.3}},{T_END+TAIL-1.35:.3f});
-tl.set('#end',{{opacity:1}},{T_END+TAIL-1.25:.3f});
-tl.fromTo('#end .a span,#end .b span',{{yPercent:110}},{{yPercent:0,duration:.42,ease:IN,stagger:.07,immediateRender:false}},{T_END+TAIL-1.25:.3f});
-tl.fromTo('#end .thread',{{scaleX:0}},{{scaleX:1,duration:.45,ease:MOVE,immediateRender:false}},{T_END+TAIL-1.0:.3f});
+tl.set('#end',{{opacity:1}},{T_END+TAIL-0.95:.3f});
+tl.fromTo('#end .a span,#end .b span',{{yPercent:110}},{{yPercent:0,duration:.42,ease:IN,stagger:.07,immediateRender:false}},{T_END+TAIL-0.95:.3f});
+tl.fromTo('#end .thread',{{scaleX:0}},{{scaleX:1,duration:.45,ease:MOVE,immediateRender:false}},{T_END+TAIL-0.7:.3f});
 tl.to('#dim',{{opacity:1,duration:.55,ease:'power1.in'}},{vdur-0.62:.3f});  /* fondu au noir avant la fin de l'image */
 window.__timelines=window.__timelines||{{}};window.__timelines["main"]=tl;tl.seek(0);
 </script></body></html>"""

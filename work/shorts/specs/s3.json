@@ -158,23 +158,32 @@
   "behind": false,
   "d": 1.7
  },
- "flash": [
+ "flash": [],
+ "act": [
+  "Ton brouillon attend.",
+  "Publie-le aujourd'hui."
+ ],
+ "preset": "s1v4",
+ "cta_kind": "comment",
+ "takeover": [
+  {
+   "t": {
+    "word": "courage"
+   },
+   "a": "Une vérité",
+   "b": "que peu osent dire.",
+   "d": 2.2,
+   "bg": "nuit"
+  },
   {
    "t": {
     "word": "différence,",
     "off": -0.2
    },
-   "lab": "",
    "a": "Elle revient encore.",
    "b": "Mais elle ne décide plus.",
    "d": 2.8,
-   "bg": "dark"
+   "bg": "cyan"
   }
- ],
- "act": [
-  "Commente « LÉGITIME » :",
-  "je t'envoie la formation."
- ],
- "preset": "s1v4",
- "cta_kind": "comment"
+ ]
 }

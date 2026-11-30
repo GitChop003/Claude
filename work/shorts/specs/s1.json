@@ -64,19 +64,7 @@
   "préparés.": "préparés.",
   "Comme": "Ou"
  },
- "flash": [
-  {
-   "t": {
-    "word": "méthode",
-    "off": 0.3
-   },
-   "lab": "la méthode",
-   "a": "1 hook tourné à part,",
-   "b": "puis ta séance.",
-   "d": 2.0,
-   "bg": "dark"
-  }
- ],
+ "flash": [],
  "cta": "SÉANCE",
  "replace_n": [
   [
@@ -139,10 +127,22 @@
   }
  ],
  "act": [
-  "Écris « SÉANCE » en DM :",
-  "je t'envoie la formation."
+  "À toi de jouer.",
+  "Filme ta prochaine séance."
  ],
  "preset": "s1v4",
  "hook_style": "classic",
- "cta_kind": "dm"
+ "cta_kind": "dm",
+ "takeover": [
+  {
+   "t": {
+    "word": "méthode",
+    "off": 0.3
+   },
+   "a": "La méthode :",
+   "b": "1 hook tourné à part. Puis ta séance.",
+   "d": 2.6,
+   "bg": "cyan"
+  }
+ ]
 }

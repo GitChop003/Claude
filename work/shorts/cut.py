@@ -13,6 +13,7 @@ import json, os, subprocess, sys, glob
 
 PAD_IN, PAD_OUT, MAX_GAP = 0.05, 0.08, 0.22  # v7 : pauses > 0,22 s coupées
 ENV = {}
+SPEED = 1.06  # v8 : débit accéléré de 6 % (dynamisme, voix naturelle)
 TAIL = 3.0  # fin : la dernière phrase + 3 s (CTA lisible ~1,7 s, puis carte de fin)
 FILLERS = {"euh", "heu", "hum", "hmm", "bah", "euh,", "heu,"}
 
@@ -107,7 +108,7 @@ def check_tail(path, words, T):
     if not ok: raise SystemExit("fin de son incorrecte")
 
 
-def split_silences(isls, rms, thr, min_sil=0.20, keep_out=0.07, keep_in=0.05):
+def split_silences(isls, rms, thr, min_sil=0.12, keep_out=0.05, keep_in=0.04):
     """v7 : coupe les silences réels (énergie de la voix) de plus de min_sil à l'intérieur d'un îlot.
     Les horodatages du modèle font durer un mot jusqu'au suivant : les pauses ne se voient qu'au son.
     On garde 70 ms après la fin de voix et 50 ms avant la reprise : la fin des mots n'est jamais coupée."""
@@ -202,17 +203,17 @@ def main(spec_path, rt_dir, rush_dir, out_dir, grade):
     tmp = f"{out_dir}/_pieces"; os.makedirs(tmp, exist_ok=True)
     t, out_words, cuts, lst = 0.0, [], [], []
     for k, (i, s, e, ws) in enumerate(pieces):
-        d = e - s; pf = f"{tmp}/p{k:02d}.mp4"
+        d = e - s; pf = f"{tmp}/p{k:02d}.mp4"; sp_ = 1.0 if k in tts_of else SPEED
         # chaque morceau est décodé seul (-ss avant -i) : mémoire minimale
         extra = ["-i", tts_of[k], "-map", "0:v:0", "-map", "1:a:0"] if k in tts_of else []
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s:.3f}", "-t", f"{d:.3f}", "-i", inputs[i], *extra,
-                        "-vf", f"{grade},fps=30", "-af", f"afade=t=in:d=0.025,afade=t=out:st={max(0,d-0.03):.3f}:d=0.03",
+                        "-vf", f"{grade},setpts=PTS/{sp_},fps=30", "-af", f"atempo={sp_},afade=t=in:d=0.025,afade=t=out:st={max(0,d/sp_-0.03):.3f}:d=0.03",
                         "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "1",
                         "-threads", "2", pf.replace(".mp4", ".mov")], check=True)
         lst.append(pf.replace(".mp4", ".mov"))
         for w in ws:
-            out_words.append({"w": w["w"], "s": round(t + w["s"] - s, 3), "e": round(t + w["e"] - s, 3)})
-        t += d; cuts.append(round(t, 3))
+            out_words.append({"w": w["w"], "s": round(t + (w["s"] - s) / sp_, 3), "e": round(t + (w["e"] - s) / sp_, 3)})
+        t += d / sp_; cuts.append(round(t, 3))
     open(f"{tmp}/list.txt", "w").write("".join(f"file '{os.path.abspath(x)}'\n" for x in lst))
     T = t + TAIL
     music = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music_bed.wav")  # nappe originale à -38 LUFS

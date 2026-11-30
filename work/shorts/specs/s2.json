@@ -164,10 +164,32 @@
   }
  ],
  "act": [
-  "La partie 2 arrive.",
-  "Abonne-toi pour la voir."
+  "Ils te regardent déjà.",
+  "Continue de publier."
  ],
  "preset": "s1v4",
  "cta_kind": "follow",
- "cta_label": "Abonne-toi pour la suite"
+ "cta_label": "Abonne-toi pour la suite",
+ "takeover": [
+  {
+   "t": {
+    "word": "silence,",
+    "off": -0.6
+   },
+   "a": "Ils regardent.",
+   "b": "En silence.",
+   "d": 2.0,
+   "bg": "nuit"
+  },
+  {
+   "t": {
+    "word": "programme.",
+    "off": -1.2
+   },
+   "a": "Le soir même,",
+   "b": "elle rejoint le programme.",
+   "d": 2.4,
+   "bg": "cyan"
+  }
+ ]
 }

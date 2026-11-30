@@ -57,5 +57,12 @@ Réglages hérités des échanges avec la production (novembre 2026). Ils compl�
 - Superpositions toujours cohérentes avec ce qui est dit.
 - Rappel : pas de barre de progression, pas de @the_process.io, même à la fin.
 
+## Retours de Parfait (30 novembre, v8) : s1 v7 = modèle pour les autres
+- **s1 v7 est le modèle** (dynamisme, effets, animations) : partir de lui pour les suivants.
+- **Encore plus de dynamisme** : micro-pauses coupées dès 0,12 s (énergie de la voix), débit accéléré de 6 % (`SPEED` dans `cut.py`).
+- **Écrans de couleur pleine** (nuit ou cyan profond) où la personne disparaît et le texte s'écrit, à 1 ou 2 moments stratégiques par vidéo, jamais deux d'affilée (spec `takeover` : `t`, `a`, `b`, `d`, `bg`), son de frappe discret.
+- **CTA** : la barre CTA lui va (commente / DM / abonne-toi). **Phrase de fin** : garder la phrase de passage à l'acte d'origine (« Ils te regardent déjà. / Continue de publier. »), pas « je t'envoie la formation ».
+- Ses commentaires sont traités automatiquement : voir `work/shorts/AUTO.md`.
+
 ## Livraison
 - Par short : 9:16 (version légère de livraison), 4:5 LinkedIn, couvertures 9:16 et 4:5, titres, 2 accroches alternatives, légende, mot-clé de CTA proposé (à valider par Bognin).

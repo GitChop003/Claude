@@ -48,6 +48,11 @@ header p{margin:0;color:var(--soft);max-width:70ch}
 .list .meta{grid-column:2;font-size:12px;color:var(--soft);display:flex;gap:10px}
 .list .meta button{font:inherit;color:var(--soft);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .empty{color:var(--soft);font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dlb{font:600 14px Inter;border:1px solid var(--act);color:var(--act);background:none;border-radius:10px;padding:10px;cursor:pointer;min-height:42px}
+.dll{display:flex;flex-direction:column;gap:6px;background:var(--tint);border-radius:10px;padding:10px 12px}
+.dll a{color:var(--act);font-weight:600;overflow-wrap:anywhere}.dll small{color:var(--soft);font-size:12px}
+.rep{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--tint);font-size:14px}.rep b{color:var(--act)}
 .msg{font-size:13px;color:var(--fix)}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.stage{max-height:78vh}}
@@ -56,7 +61,7 @@ header p{margin:0;color:var(--soft);max-width:70ch}
 <div class="band">
 <header>
   <h1>Validation des shorts</h1>
-  <p>Version 7 : tes retours du 29 novembre sont appliqués aux trois vidéos. Les versions précédentes et tes commentaires restent accessibles avec les boutons de version. Mets la vidéo en pause à l'endroit voulu, écris ton commentaire : il est rattaché à cet instant. Indique ensuite un statut par vidéo.</p>
+  <p>Version 8 : tes retours du 30 novembre sont appliqués aux trois vidéos. Tes nouveaux commentaires sont traités automatiquement : la réponse s'affiche sous chacun, puis une nouvelle version apparaît ici. Les versions précédentes et tes commentaires restent accessibles avec les boutons de version. Mets la vidéo en pause à l'endroit voulu, écris ton commentaire : il est rattaché à cet instant. Indique ensuite un statut par vidéo.</p>
   <div id="who">Connexion aux commentaires…</div>
 </header>
 <div class="grid" id="grid"></div>
@@ -65,19 +70,24 @@ header p{margin:0;color:var(--soft);max-width:70ch}
 <script>
 {
 const SHORTS=[
- {id:"s1",name:"SÉANCE",title:"Filme tes séances",versions:[
-   {v:"v7",date:"29 nov.",file:"review/s1_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, plus de barre ni de @, appel à l'action en DM."},
+ {id:"s1",name:"SÉANCE",kw:"SEANCE",title:"Filme tes séances",versions:[
+   {v:"v8",date:"30 nov.",d:"2026-11-30",file:"review/s1_v8.mp4",note:"Tes retours du 30 nov. : coupes encore plus serrées et débit légèrement accéléré, écran de couleur où le texte s'écrit sur la méthode, phrase de fin d'origine."},
+   {v:"v7",date:"29 nov.",d:"2026-11-29",file:"review/s1_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, plus de barre ni de @, appel à l'action en DM."},
    {v:"v4",date:"8 nov.",file:"review/s1_v4.mp4",note:"Référence validée par Parfait."},
    {v:"v5",date:"10 nov.",file:null,note:"Variante avec viseur REC, écartée."}]},
- {id:"s2",name:"SILENCE",title:"Ils regardent en silence",versions:[
-   {v:"v7",date:"29 nov.",file:"review/s2_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, appel à l'action : abonne-toi pour la partie 2."},
-   {v:"v6",date:"27 nov.",file:"review/s2_v6.mp4",note:"Préréglage s1 v4 appliqué, reflet vert de la peau corrigé."},
+ {id:"s2",name:"SILENCE",kw:"SILENCE",title:"Ils regardent en silence",versions:[
+   {v:"v8",date:"30 nov.",d:"2026-11-30",file:"review/s2_v8.mp4",note:"Tes retours du 30 nov. : coupes encore plus serrées et débit légèrement accéléré, écrans de couleur où le texte s'écrit à 2 moments clés, phrase de fin d'origine."},
+   {v:"v7",date:"29 nov.",d:"2026-11-29",file:"review/s2_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, appel à l'action : abonne-toi pour la partie 2."},
+   {v:"v6",date:"27 nov.",d:"2026-11-27",file:"review/s2_v6.mp4",note:"Préréglage s1 v4 appliqué, reflet vert de la peau corrigé."},
    {v:"v5",date:"10 nov.",file:"review/s2_v5.mp4",note:"Version précédente (notification sous le menton)."}]},
- {id:"s3",name:"LÉGITIME",title:"Tu es qui, toi, pour dire ça ?",versions:[
-   {v:"v7",date:"29 nov.",file:"review/s3_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, appel à l'action : commente LÉGITIME pour recevoir la formation."},
-   {v:"v6",date:"27 nov.",file:"review/s3_v6.mp4",note:"Préréglage s1 v4 appliqué, reflet vert de la peau corrigé."},
+ {id:"s3",name:"LÉGITIME",kw:"LEGITIME",title:"Tu es qui, toi, pour dire ça ?",versions:[
+   {v:"v8",date:"30 nov.",d:"2026-11-30",file:"review/s3_v8.mp4",note:"Tes retours du 30 nov. : coupes encore plus serrées et débit légèrement accéléré, écrans de couleur où le texte s'écrit à 2 moments clés, phrase de fin d'origine."},
+   {v:"v7",date:"29 nov.",d:"2026-11-29",file:"review/s3_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, appel à l'action : commente LÉGITIME pour recevoir la formation."},
+   {v:"v6",date:"27 nov.",d:"2026-11-27",file:"review/s3_v6.mp4",note:"Préréglage s1 v4 appliqué, reflet vert de la peau corrigé."},
    {v:"v5",date:"10 nov.",file:"review/s3_v5.mp4",note:"Version précédente (brouillon tapé, mot derrière la tête)."}]}
 ];
+const GH="https://github.com/GitChop003/Claude/raw/claude/wizardly-newton-u6b79q/videos/shorts/";
+const dlinks=(S,x)=>x.d?[["Reels / TikTok (9:16)",`${GH}${S.id}/renders/${x.d}_${S.kw}_reel_${x.v}_livraison.mp4`],["LinkedIn (4:5)",`${GH}${S.id}/renders/${x.d}_${S.kw}_linkedin_${x.v}.mp4`]]:[];
 const STATES=[["wait","À revoir"],["ok","Validé"],["fix","À corriger"]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+String(s).padStart(2,"0")};
@@ -89,6 +99,7 @@ grid.innerHTML=SHORTS.map(S=>`<section class="short" id="${S.id}">
   <div class="stage"><video id="v-${S.id}" controls playsinline preload="metadata"></video>${S.ref?'<span class="ref">Référence</span>':''}</div>
   <div class="vers" role="group" aria-label="Versions">${S.versions.map((x,i)=>`<button data-i="${i}" ${x.file?"":"disabled"} aria-pressed="${i===0}">${x.v} · ${x.date}</button>`).join("")}</div>
   <p class="note" id="n-${S.id}"></p>
+  <div class="dl"><button class="dlb" id="d-${S.id}">Obtenir le lien de téléchargement</button><div class="dll" id="dl-${S.id}" hidden></div></div>
   <div class="status" role="group" aria-label="Statut">${STATES.map(([k,l])=>`<button data-s="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
   <div class="compose"><textarea id="t-${S.id}" placeholder="Ton commentaire sur ce moment…"></textarea>
     <div class="row"><span class="at" id="a-${S.id}">à 0:00</span><button class="send" id="b-${S.id}">Commenter à cet instant</button></div>
@@ -99,7 +110,11 @@ grid.innerHTML=SHORTS.map(S=>`<section class="short" id="${S.id}">
 SHORTS.forEach(S=>{
   const v=document.getElementById("v-"+S.id),u={S,v,cur:0};ui[S.id]=u;
   const pick=i=>{u.cur=i;const x=S.versions[i];v.src=x.file;document.getElementById("n-"+S.id).textContent=x.note;
-    document.querySelectorAll(`#${S.id} .vers button`).forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.i===i)));renderList(S.id)};
+    document.querySelectorAll(`#${S.id} .vers button`).forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.i===i)));
+    const L=dlinks(S,x),box=document.getElementById("dl-"+S.id),bt=document.getElementById("d-"+S.id);box.hidden=true;bt.hidden=!L.length;
+    box.innerHTML=L.map(([l,h])=>`<a href="${h}" target="_blank" rel="noopener">${esc(l)} · ${esc(x.v)}</a>`).join("")+'<small>Lien GitHub direct : le fichier se télécharge en qualité de livraison.</small>';
+    renderList(S.id)};
+  document.getElementById("d-"+S.id).onclick=()=>{document.getElementById("dl-"+S.id).hidden=false};
   document.querySelectorAll(`#${S.id} .vers button`).forEach(b=>b.onclick=()=>pick(+b.dataset.i));
   const at=document.getElementById("a-"+S.id);
   v.addEventListener("timeupdate",()=>at.textContent="à "+fmt(v.currentTime));
@@ -113,7 +128,7 @@ function renderList(id){
   const u=ui[id],ver=u.S.versions[u.cur].v,el=document.getElementById("l-"+id);
   const mine=comments.filter(c=>c.short===id&&c.version===ver).sort((a,b)=>a.t-b.t);
   if(!mine.length){el.innerHTML=`<li class="empty">Aucun commentaire sur la ${esc(ver)} pour l'instant.</li>`;return}
-  el.innerHTML=mine.map(c=>`<li><button class="tc" data-t="${+c.t||0}">${fmt(c.t)}</button><div class="tx">${esc(c.text)}</div>
+  el.innerHTML=mine.map(c=>`<li><button class="tc" data-t="${+c.t||0}">${fmt(c.t)}</button><div class="tx">${esc(c.text)}${c.reply?`<div class="rep"><b>${c.done?"Traité":"Réponse"}${c.done?" dans la "+esc(c.done):""}</b> ${esc(c.reply)}</div>`:""}</div>
     <div class="meta"><span>${esc(names[c.author]||"Quelqu'un")} · ${esc(new Date(c.at).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</span>${me&&c.author===me?`<button data-del="${esc(c.id)}">Supprimer</button>`:""}</div></li>`).join("");
   el.querySelectorAll(".tc").forEach(b=>b.onclick=()=>{u.v.currentTime=+b.dataset.t;u.v.pause();u.v.scrollIntoView({block:"nearest",behavior:"smooth"})});
   el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>db.doc("comments/"+b.dataset.del).delete().catch(()=>{}));
