@@ -61,7 +61,7 @@ header p{margin:0;color:var(--soft);max-width:70ch}
 <div class="band">
 <header>
   <h1>Validation des shorts</h1>
-  <p>Version 8 : tes retours du 30 novembre sont appliqués aux trois vidéos. Tes nouveaux commentaires sont traités automatiquement : la réponse s'affiche sous chacun, puis une nouvelle version apparaît ici. Les versions précédentes et tes commentaires restent accessibles avec les boutons de version. Mets la vidéo en pause à l'endroit voulu, écris ton commentaire : il est rattaché à cet instant. Indique ensuite un statut par vidéo.</p>
+  <p>9 décembre : trois nouvelles vidéos (COURAGE, TIMIDE, JANVIER) montées avec tous tes retours. Version 8 : tes retours du 30 novembre sont appliqués aux trois premières vidéos. Tes nouveaux commentaires sont traités automatiquement : la réponse s'affiche sous chacun, puis une nouvelle version apparaît ici. Les versions précédentes et tes commentaires restent accessibles avec les boutons de version. Mets la vidéo en pause à l'endroit voulu, écris ton commentaire : il est rattaché à cet instant. Indique ensuite un statut par vidéo.</p>
   <div id="who">Connexion aux commentaires…</div>
 </header>
 <div class="grid" id="grid"></div>
@@ -84,7 +84,13 @@ const SHORTS=[
    {v:"v8",date:"30 nov.",d:"2026-11-30",file:"review/s3_v8.mp4",note:"Tes retours du 30 nov. : coupes encore plus serrées et débit légèrement accéléré, écrans de couleur où le texte s'écrit à 2 moments clés, phrase de fin d'origine."},
    {v:"v7",date:"29 nov.",d:"2026-11-29",file:"review/s3_v7.mp4",note:"Tes retours du 29 nov. : pauses resserrées, sous-titres sur la poitrine, zooms sonores sur les mots clés, appel à l'action : commente LÉGITIME pour recevoir la formation."},
    {v:"v6",date:"27 nov.",d:"2026-11-27",file:"review/s3_v6.mp4",note:"Préréglage s1 v4 appliqué, reflet vert de la peau corrigé."},
-   {v:"v5",date:"10 nov.",file:"review/s3_v5.mp4",note:"Version précédente (brouillon tapé, mot derrière la tête)."}]}
+   {v:"v5",date:"10 nov.",file:"review/s3_v5.mp4",note:"Version précédente (brouillon tapé, mot derrière la tête)."}]},
+ {id:"s4",name:"COURAGE",kw:"COURAGE",title:"Les meilleures idées sont au cimetière",versions:[
+   {v:"v8",date:"9 déc.",d:"2026-12-09",file:"review/s4_v8.mp4",note:"Nouvelle vidéo montée au modèle v8 : tous tes retours appliqués (titre en haut, sous-titres sur la poitrine, coupes serrées et débit accéléré, zooms sonores, écrans de couleur où le texte s'écrit, phrase de fin d'origine). Appel à l'action : commente COURAGE."}]},
+ {id:"s5",name:"TIMIDE",kw:"TIMIDE",title:"J'étais le plus timide de mon quartier",versions:[
+   {v:"v8",date:"9 déc.",d:"2026-12-09",file:"review/s5_v8.mp4",note:"Nouvelle vidéo montée au modèle v8 : tous tes retours appliqués (titre en haut, sous-titres sur la poitrine, coupes serrées et débit accéléré, zooms sonores, écrans de couleur où le texte s'écrit, phrase de fin d'origine). Appel à l'action : écris-moi TIMIDE en DM."}]},
+ {id:"s6",name:"JANVIER",kw:"JANVIER",title:"N'attends pas janvier",versions:[
+   {v:"v8",date:"9 déc.",d:"2026-12-09",file:"review/s6_v8.mp4",note:"Nouvelle vidéo montée au modèle v8 : tous tes retours appliqués (titre en haut, sous-titres sur la poitrine, coupes serrées et débit accéléré, zooms sonores, écrans de couleur où le texte s'écrit, phrase de fin d'origine). Le compte à rebours « 60 jours » est retiré (date dépassée). Appel à l'action : commente JANVIER. À publier avant fin décembre."}]}
 ];
 const GH="https://github.com/GitChop003/Claude/raw/claude/wizardly-newton-u6b79q/videos/shorts/";
 const dlinks=(S,x)=>x.d?[["Reels / TikTok (9:16)",`${GH}${S.id}/renders/${x.d}_${S.kw}_reel_${x.v}_livraison.mp4`],["LinkedIn (4:5)",`${GH}${S.id}/renders/${x.d}_${S.kw}_linkedin_${x.v}.mp4`]]:[];

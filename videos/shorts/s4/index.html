@@ -266,7 +266,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
 .flashc.dark{background:rgba(10,18,32,.66);color:#fff}
 .flashc.dark .in{top:1120px;left:72px;right:140px}
 .flashc.dark .lab{font-size:28px;margin-bottom:18px}
-.flashc.dark .a{font-size:77px;line-height:1.08}
+.flashc.dark .a{font-size:80px;line-height:1.08}
 .flashc.dark .b{font-size:70px;margin-left:56px}
 .flashc.dark .thread{margin:22px 0 0 56px;width:300px}
 .flashc.dark .b{color:var(--cyan)}
@@ -284,13 +284,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
 #vf .rec span{font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.04em;opacity:.9}
 /* Fin v5 : passage à l'acte sur écran assombri, sous le visage (plus de @the_process.io) */
 #end{display:block;background:none}
-#end .in{position:absolute;left:72px;right:140px;top:1135px}
+#end .in{position:absolute;left:72px;right:140px;top:1110px}
 #end .a,#end .b{overflow:hidden}
 #end .a span,#end .b span{display:block}
 #end .a{font:600 52px/1.15 Montserrat;color:rgba(255,255,255,.88)}
 #end .b{white-space:nowrap;font:900 50px/1.1 Montserrat;letter-spacing:-.02em;color:#fff;margin-top:6px}
 #end .thread{height:5px;width:140px;border-radius:3px;background:var(--cyan);margin-top:24px;transform-origin:0 50%}
-#root{--cap-y:1408px}
+#root{--cap-y:1200px}
+.tko{position:absolute;inset:0;opacity:0;display:flex;align-items:center}
+.tko .in{padding:0 84px;width:100%}
+.tko .a{font:600 64px/1.12 Montserrat;color:rgba(255,255,255,.82);min-height:72px}
+.tko .b{font:900 96px/1.06 Montserrat;letter-spacing:-.02em;color:#fff;margin-top:14px;min-height:102px}
+.tko .b .cur{display:inline-block;width:7px;height:84px;background:var(--cyan);margin-left:8px;vertical-align:-8px}
+.tko.lt .a{color:rgba(10,18,32,.7)}.tko.lt .b{color:var(--encre)}.tko.lt .b .cur{background:var(--cyan-p)}
 #hookbg,#sig{display:none}
 /* Ouvertures typographiques sur le plan (v4) */
 #hook{left:72px;right:72px;top:360px;color:#fff;text-shadow:0 2px 18px rgba(10,18,32,.45)}
@@ -299,7 +305,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
 #hook .l:first-child{font-weight:600;font-size:54px;letter-spacing:0;margin-bottom:6px;}
 #hook .l.c{font-weight:900;font-size:116px;letter-spacing:-.03em;}
 #root.pal-n #hook .l.c span{color:#fff}
-.vh-iris{position:absolute;border-radius:50%;box-shadow:0 0 0 2600px rgba(10,18,32,.74);opacity:0;outline:3px solid rgba(255,255,255,.7);outline-offset:-3px}
+
 /* Bande sous le visage sur vêtements clairs : typographie à l'encre (le blanc disparaissait dans le tissu) */
 #root.ink #hook.band{color:var(--encre);text-shadow:0 0 22px rgba(255,255,255,.65)}
 #root.ink #hook.band .l.c span{color:var(--encre)}
@@ -325,7 +331,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
 #choc span{display:inline-block;margin:0 .02em}
 #choc.behind{left:0;width:1080px;top:520px;font-size:156px;letter-spacing:-.03em;text-shadow:none}
 #ctaw .lab{color:#fff;text-shadow:0 2px 14px rgba(10,18,32,.6)}
-#ctaw{top:1192px}
+#ctaw{top:1300px}
 #prog{position:absolute;left:64px;top:298px;width:876px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;opacity:0}
 #prog i{display:block;height:100%;width:100%;background:var(--cyan);transform-origin:0 50%;transform:scaleX(0)}
 .ui .t3:empty{display:none}
@@ -379,8 +385,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
 .nb span{font:800 68px/1.05 Montserrat;color:#fff;text-shadow:0 3px 18px rgba(10,18,32,.5)}
 </style></head>
 <body>
-<div id="root" class="pal-n lite ink" data-composition-id="main" data-start="0" data-duration="50.756" data-width="1080" data-height="1920">
-  <div id="vw"><video id="v" data-start="0" data-duration="50.056" data-has-audio="true" src="assets/cut.mp4" playsinline></video></div>
+<div id="root" class="pal-n lite ink" data-composition-id="main" data-start="0" data-duration="43.053" data-width="1080" data-height="1920">
+  <div id="vw"><video id="v" data-start="0" data-duration="42.353" data-has-audio="true" src="assets/cut.mp4" playsinline></video></div>
   <div id="dimfix"></div><div id="dim"></div>
         <div class="ins" id="ins1"><div class="it"><span>Vu.</span> <span class="a">Pas de DM.</span></div>
           <div class="stage">
@@ -436,20 +442,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1220}
           </div></div>
 
   
-<div id="vh" class="vh-iris" style="left:189px;top:595px;width:570px;height:570px"></div>
+
   <div id="hookbg"></div>
   <div id="hook" class="top"><div class="l"><span>Peur du regard</span></div><div class="l c"><span>des autres ?</span></div><div class="rule"></div></div>
   <div id="fsbg"></div>
-  <div id="choc" style="top:1170px;font-size:150px"><span>C</span><span>O</span><span>U</span><span>R</span><span>A</span><span>G</span><span>E</span></div>
-  <div class="enum-s" id="e0" style="top:1196px"><i class="rail"></i><div class="sw" id="e0w0">Les parents</div><div class="sw" id="e0w1">Les amis</div></div>
-  <div class="flashc dark" id="f0"><div class="in" style="top:1145px"><div class="lab"></div><div class="a"><span>Les meilleures idées</span></div><div class="b"><span>sont au cimetière.</span></div><div class="thread"></div></div></div>
-  <div class="cap" id="c0"><span>Le</span> <span>regard</span> <span>des</span></div><div class="cap" id="c1"><span>autres</span> <span>là,</span></div><div class="cap" id="c2"><span>ça</span> <span>fait</span> <span>ça</span></div><div class="cap" id="c3"><span class="kw">détruit</span> <span>plus</span> <span>de</span></div><div class="cap" id="c4"><span>business</span> <span>que</span> <span>ça</span></div><div class="cap" id="c5"><span>le</span> <span>crée.</span></div><div class="cap" id="c6"><span>Mais</span> <span>rien</span> <span>que</span></div><div class="cap" id="c7"><span>la</span> <span class="kw">peur.</span></div><div class="cap" id="c8"><span>De</span> <span>ce</span> <span>que</span></div><div class="cap" id="c9"><span>les</span> <span>parents</span> <span>vont</span></div><div class="cap" id="c10"><span>penser.</span></div><div class="cap" id="c11"><span>Rien</span> <span>que</span> <span>la</span></div><div class="cap" id="c12"><span class="kw">peur</span> <span>de</span> <span>penser</span></div><div class="cap" id="c13"><span>ce</span> <span>que</span> <span>leurs</span></div><div class="cap" id="c14"><span>amis</span> <span>vont</span> <span>penser.</span></div><div class="cap" id="c15"><span>ils</span> <span>ne</span> <span>lancent</span></div><div class="cap" id="c16"><span>pas</span> <span>leur</span> <span>business.</span></div><div class="cap" id="c17"><span>Est-ce</span> <span>que</span> <span>tu</span></div><div class="cap" id="c18"><span>connais</span> <span>où</span> <span>se</span></div><div class="cap" id="c19"><span>trouvent</span> <span>les</span> <span>meilleures</span></div><div class="cap" id="c20"><span>idées</span> <span>de</span> <span>business</span></div><div class="cap" id="c21"><span>au</span> <span>monde</span> <span>?</span></div><div class="cap" id="c26"><span>Ça</span> <span>se</span> <span>trouve</span></div><div class="cap" id="c27"><span>dans</span> <span>les</span> <span class="kw">cimetières</span></div><div class="cap" id="c28"><span>pourquoi?</span></div><div class="cap" id="c29"><span>Parce</span> <span>que</span> <span>dans</span></div><div class="cap" id="c30"><span>les</span> <span class="kw">cimetières</span> <span>il</span></div><div class="cap" id="c31"><span>y</span> <span>a</span> <span>énormément</span></div><div class="cap" id="c32"><span>de</span> <span>personnes</span> <span>qui</span></div><div class="cap" id="c33"><span>avaient</span> <span>des</span> <span>projets.</span></div><div class="cap" id="c34"><span>Il</span> <span>y</span> <span>a</span></div><div class="cap" id="c35"><span>énormément</span> <span>de</span> <span>personnes</span></div><div class="cap" id="c36"><span>qui</span> <span>avaient</span> <span>des</span></div><div class="cap" id="c37"><span>envies.</span></div><div class="cap" id="c38"><span>Mais</span> <span>rien</span> <span>que</span></div><div class="cap" id="c39"><span>par</span> <span>la</span> <span class="kw">peur</span></div><div class="cap" id="c40"><span>de</span> <span>se</span> <span>lancer,</span></div><div class="cap" id="c41"><span>d&#x27;échouer,</span></div><div class="cap" id="c42"><span>de</span> <span>recommencer</span> <span>ils</span></div><div class="cap" id="c43"><span>sont</span> <span>morts</span> <span>avec</span></div><div class="cap" id="c44"><span>ça.</span></div><div class="cap" id="c45"><span>Pourquoi?</span></div><div class="cap" id="c46"><span>Parce</span> <span>qu&#x27;ils</span> <span>n&#x27;ont</span></div><div class="cap" id="c47"><span>pas</span> <span>eu</span> <span>le</span></div><div class="cap" id="c48"><span class="kw">courage</span> <span>de</span> <span>les</span></div><div class="cap" id="c49"><span>dire</span> <span>aux</span> <span>yeux</span></div><div class="cap" id="c50"><span>du</span> <span>monde.</span></div><div class="cap" id="c51"><span>Parce</span> <span>qu&#x27;ils</span> <span>ont</span></div><div class="cap" id="c52"><span>eu</span> <span class="kw">peur</span> <span>de</span></div><div class="cap" id="c53"><span>leurs</span> <span>parents,</span></div><div class="cap" id="c54"><span>parce</span> <span>qu&#x27;ils</span> <span>ont</span></div><div class="cap" id="c55"><span>eu</span> <span class="kw">peur</span> <span>de</span></div><div class="cap" id="c56"><span>leurs</span> <span>amis,</span></div><div class="cap" id="c57"><span>Ils</span> <span>ont</span> <span>eu</span></div><div class="cap" id="c58"><span>tellement</span> <span class="kw">peur</span> <span>qu&#x27;ils</span></div><div class="cap" id="c59"><span>ont</span> <span>fini</span> <span>par</span></div><div class="cap" id="c60"><span class="kw">mourir</span> <span>avec</span> <span>ça.</span></div>
+  <div id="choc" style="top:468px;font-size:150px"><span>C</span><span>O</span><span>U</span><span>R</span><span>A</span><span>G</span><span>E</span></div>
+  <div class="enum-s" id="e0" style="top:499px"><i class="rail"></i><div class="sw" id="e0w0">Les parents</div><div class="sw" id="e0w1">Les amis</div></div>
+  
+  <div class="tko" id="tk0" style="background:#001F3F"><div class="in"><div class="a"><span></span></div><div class="b"><span></span><i class="cur"></i></div></div></div><div class="tko" id="tk1" style="background:#006F84"><div class="in"><div class="a"><span></span></div><div class="b"><span></span><i class="cur"></i></div></div></div>
+  <div class="cap" id="c0"><span>Le</span> <span>regard</span> <span>des</span></div><div class="cap" id="c1"><span>autres</span> <span>là,</span></div><div class="cap" id="c2"><span>ça</span> <span>fait</span> <span class="kw">détruit</span></div><div class="cap" id="c3"><span>plus</span> <span>de</span> <span>business</span></div><div class="cap" id="c4"><span>que</span> <span>ça</span> <span>le</span></div><div class="cap" id="c5"><span>crée.</span></div><div class="cap" id="c6"><span>Mais</span> <span>rien</span> <span>que</span></div><div class="cap" id="c7"><span>la</span> <span class="kw">peur.</span></div><div class="cap" id="c8"><span>De</span> <span>ce</span> <span>que</span></div><div class="cap" id="c9"><span>les</span> <span>parents</span> <span>vont</span></div><div class="cap" id="c10"><span>penser.</span></div><div class="cap" id="c11"><span>Rien</span> <span>que</span> <span>la</span></div><div class="cap" id="c12"><span class="kw">peur</span> <span>de</span> <span>penser</span></div><div class="cap" id="c13"><span>ce</span> <span>que</span> <span>leurs</span></div><div class="cap" id="c14"><span>amis</span> <span>vont</span> <span>penser.</span></div><div class="cap" id="c15"><span>ils</span> <span>ne</span> <span>lancent</span></div><div class="cap" id="c16"><span>pas</span> <span>leur</span> <span>business.</span></div><div class="cap" id="c17"><span>Est-ce</span> <span>que</span> <span>tu</span></div><div class="cap" id="c18"><span>connais</span> <span>où</span> <span>se</span></div><div class="cap" id="c19"><span>trouvent</span> <span>les</span> <span>meilleures</span></div><div class="cap" id="c20"><span>idées</span> <span>de</span> <span>business</span></div><div class="cap" id="c21"><span>au</span> <span>monde</span> <span>?</span></div><div class="cap" id="c26"><span>se</span> <span>trouve</span> <span>dans</span></div><div class="cap" id="c27"><span>les</span> <span class="kw">cimetières</span> <span>pourquoi?</span></div><div class="cap" id="c28"><span>que</span> <span>dans</span> <span>les</span></div><div class="cap" id="c29"><span class="kw">cimetières</span> <span>il</span> <span>y</span></div><div class="cap" id="c30"><span>a</span> <span>énormément</span> <span>de</span></div><div class="cap" id="c31"><span>personnes</span> <span>qui</span> <span>avaient</span></div><div class="cap" id="c32"><span>des</span> <span>projets.</span></div><div class="cap" id="c33"><span>Il</span> <span>y</span> <span>a</span></div><div class="cap" id="c34"><span>énormément</span> <span>de</span> <span>personnes</span></div><div class="cap" id="c39"><span>de</span> <span>se</span> <span>lancer,</span></div><div class="cap" id="c40"><span>d&#x27;échouer,</span></div><div class="cap" id="c41"><span>de</span> <span>recommencer</span> <span>ils</span></div><div class="cap" id="c42"><span>sont</span> <span>morts</span> <span>avec</span></div><div class="cap" id="c43"><span>ça.</span></div><div class="cap" id="c44"><span>Pourquoi?</span></div><div class="cap" id="c45"><span>Parce</span> <span>qu&#x27;ils</span> <span>n&#x27;ont</span></div><div class="cap" id="c46"><span>pas</span> <span>eu</span> <span>le</span></div><div class="cap" id="c47"><span class="kw">courage</span> <span>de</span> <span>les</span></div><div class="cap" id="c48"><span>dire</span> <span>aux</span> <span>yeux</span></div><div class="cap" id="c49"><span>du</span> <span>monde.</span></div><div class="cap" id="c50"><span>Parce</span> <span>qu&#x27;ils</span> <span>ont</span></div><div class="cap" id="c51"><span>eu</span> <span class="kw">peur</span> <span>de</span></div><div class="cap" id="c52"><span>leurs</span> <span>parents,</span></div><div class="cap" id="c53"><span>parce</span> <span>qu&#x27;ils</span> <span>ont</span></div><div class="cap" id="c54"><span>eu</span> <span class="kw">peur</span> <span>de</span></div><div class="cap" id="c55"><span>leurs</span> <span>amis,</span></div><div class="cap" id="c56"><span>Ils</span> <span>ont</span> <span>eu</span></div><div class="cap" id="c57"><span>tellement</span> <span class="kw">peur</span> <span>qu&#x27;ils</span></div><div class="cap" id="c58"><span>ont</span> <span>fini</span> <span>par</span></div><div class="cap" id="c59"><span class="kw">mourir</span> <span>avec</span> <span>ça.</span></div>
   <div id="ctaw"><div class="lab">Commente</div>
-    <div class="glass white" id="cta"><svg class="s" viewBox="0 0 40 40" fill="none" stroke="#001F3F" stroke-width="4" stroke-linecap="round"><circle cx="17" cy="17" r="11"/><path d="M25 25l9 9"/></svg>
+    <div class="glass white" id="cta"><svg class="s" viewBox="0 0 40 40" fill="none" stroke="#001F3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="11"/><path d="M25 25l9 9"/></svg>
       <div class="q"><span id="ctat"></span><span class="cur"></span></div>
       <div class="go"><svg viewBox="0 0 42 42" fill="none" stroke="#001F3F" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21h22M22 11l10 10-10 10"/></svg></div></div></div>
   <div id="end"><div class="in"><div class="a"><span>Ton idée mérite de vivre.</span></div><div class="b"><span>Lance-la, même avec la peur.</span></div><div class="thread"></div></div></div>
-  <audio id="sfx" data-start="37.708" data-duration="0.37" data-volume="0.32" src="assets/kit/reveal.mp3"></audio>
+  <audio id="sfx" data-start="31.162" data-duration="0.37" data-volume="0.32" src="assets/kit/reveal.mp3"></audio>
+  <audio id="zs0" data-start="1.858" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs1" data-start="5.000" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs2" data-start="8.309" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs3" data-start="17.092" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs4" data-start="20.147" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs5" data-start="26.177" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="zs6" data-start="30.962" data-duration="0.6" data-volume="0.16" src="assets/kit/zoom.mp3"></audio><audio id="tks0" data-start="15.279" data-duration="1.4" data-volume="0.14" src="assets/kit/typing.mp3"></audio><audio id="tks1" data-start="24.053" data-duration="1.4" data-volume="0.14" src="assets/kit/typing.mp3"></audio>
 </div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -460,23 +468,25 @@ const tl=gsap.timeline({paused:true});
 function cap(id,a,b){const sp=$$(id+' > span');tl.set(id,{opacity:1},a);
   tl.fromTo(sp,{opacity:0,y:14,filter:'blur(6px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.3,ease:IN,stagger:.07,immediateRender:false},a);
   tl.set(id,{opacity:0},b);}
+function typeIn(sel,w,a,d){const el=$(sel),o={n:0};tl.to(o,{n:w.length,duration:d,ease:'none',onUpdate:()=>{el.textContent=w.slice(0,Math.round(o.n));}},a);}
 function flash(id,a,d){tl.fromTo(id,{opacity:0},{opacity:1,duration:.25,ease:'none',immediateRender:false},a);
   tl.fromTo(id+' .a span,'+id+' .b span',{yPercent:110},{yPercent:0,duration:.6,ease:IN,stagger:.08,immediateRender:false},a);
   tl.fromTo(id+' .thread',{scaleX:0},{scaleX:1,duration:.5,ease:MOVE,immediateRender:false},a+.3);
   tl.to(id,{opacity:0,duration:.25,ease:'none'},a+d);}
 gsap.set(['#ctaw','#end'],{opacity:0});
-/* Ouverture v5 : coup de zoom arrière + accroche visuelle, titre tenu 6.5 s puis disparu (pas de @, pas de barre) */
+/* Ouverture v5 : coup de zoom arrière + accroche visuelle, titre tenu 5.9 s puis disparu (pas de @, pas de barre) */
 tl.fromTo('#vw',{scale:1.16},{scale:1.0,duration:.6,ease:'expo.out',immediateRender:false},0);
 tl.fromTo('#hook .l span',{yPercent:110},{yPercent:0,duration:.7,ease:IN,stagger:.12,immediateRender:false},0.15);
 tl.fromTo('#hook .rule',{scaleX:0},{scaleX:1,duration:.6,ease:MOVE,immediateRender:false},0.55);
-tl.to('#hook .l span',{yPercent:-110,duration:.4,ease:OUT,stagger:.05},6.384);
-tl.to('#hook .rule',{scaleX:0,transformOrigin:'100% 50%',duration:.35,ease:OUT},6.384);
-tl.set('#vh',{opacity:1},0);tl.fromTo('#vh',{scale:5.5},{scale:1,duration:.9,ease:'expo.out',immediateRender:false},.05);tl.to('#vh',{scale:5.5,duration:.7,ease:'power2.in'},2.0);tl.set('#vh',{opacity:0},2.7);
-tl.set('#vw',{scale:1.08},4.662);tl.set('#vw',{scale:1.0},12.364);tl.set('#vw',{scale:1.08},17.684);tl.set('#vw',{scale:1.0},27.184);tl.set('#vw',{scale:1.08},33.344);tl.set('#vw',{scale:1.0},40.188);
-flash('#f0',17.894,2.8);
-(function(){const sp=$$('#choc span'),mid=(sp.length-1)/2;tl.set('#choc',{opacity:1},37.708);tl.fromTo(sp,{opacity:0,x:i=>(mid-i)*18,filter:'blur(10px)'},{opacity:1,x:0,filter:'blur(0px)',duration:.8,ease:IN,immediateRender:false},37.708);tl.to('#choc',{opacity:0,duration:.25},38.858);})();
-gsap.set('#e0 .rail',{scaleY:0});tl.set('#e0',{opacity:1},7.388);tl.fromTo('#e0w0',{opacity:0,x:-60},{opacity:1,x:0,duration:.5,ease:IN,immediateRender:false},7.388);tl.to('#e0 .rail',{scaleY:0.500,duration:.45,ease:MOVE},7.388);tl.fromTo('#e0w1',{opacity:0,x:-60},{opacity:1,x:0,duration:.5,ease:IN,immediateRender:false},11.004);tl.to('#e0 .rail',{scaleY:1.000,duration:.45,ease:MOVE},11.004);tl.to('#e0w0',{opacity:.55,duration:.3},11.004);tl.to('#e0',{opacity:0,x:-30,duration:D_OUT,ease:OUT},12.604);
-cap('#c0',0.182,0.902);cap('#c1',0.902,1.622);cap('#c2',1.622,2.262);cap('#c3',2.262,3.062);cap('#c4',3.062,3.702);cap('#c5',3.702,4.714);cap('#c6',4.714,5.674);cap('#c7',5.674,6.748);cap('#c8',6.748,7.228);cap('#c9',7.228,7.948);cap('#c10',7.948,8.698);cap('#c11',9.004,9.724);cap('#c12',9.724,10.444);cap('#c13',10.444,11.004);cap('#c14',11.004,12.354);cap('#c15',12.354,12.994);cap('#c16',12.994,14.164);cap('#c17',14.164,14.564);cap('#c18',14.564,15.204);cap('#c19',15.204,15.924);cap('#c20',15.924,16.484);cap('#c21',16.484,17.734);cap('#c26',21.344,21.984);cap('#c27',21.984,22.864);cap('#c28',22.864,23.504);cap('#c29',23.504,23.984);cap('#c30',23.984,24.784);cap('#c31',24.784,25.344);cap('#c32',25.344,25.904);cap('#c33',25.904,27.240);cap('#c34',27.240,27.480);cap('#c35',27.480,28.360);cap('#c36',28.360,28.920);cap('#c37',28.920,29.670);cap('#c38',30.024,30.744);cap('#c39',30.744,31.304);cap('#c40',31.304,32.264);cap('#c41',32.264,33.014);cap('#c42',33.416,34.456);cap('#c43',34.456,35.096);cap('#c44',35.096,35.948);cap('#c45',35.948,36.428);cap('#c46',36.428,37.068);cap('#c47',37.068,37.708);cap('#c48',37.708,38.748);cap('#c49',38.748,39.228);cap('#c50',39.228,40.242);cap('#c51',40.242,40.802);cap('#c52',40.802,41.362);cap('#c53',41.362,42.002);cap('#c54',42.002,42.562);cap('#c55',42.562,43.122);cap('#c56',43.122,43.936);cap('#c57',43.936,44.416);cap('#c58',44.416,45.136);cap('#c59',45.136,45.696);cap('#c60',45.696,47.006);
+tl.to('#hook .l span',{yPercent:-110,duration:.4,ease:OUT,stagger:.05},5.710);
+tl.to('#hook .rule',{scaleX:0,transformOrigin:'100% 50%',duration:.35,ease:OUT},5.710);
+
+tl.set('#vw',{scale:1.08},1.972);tl.set('#vw',{scale:1.0},4.123);tl.set('#vw',{scale:1.08},5.868);tl.set('#vw',{scale:1.0},7.811);tl.set('#vw',{scale:1.08},10.811);tl.set('#vw',{scale:1.0},12.170);tl.set('#vw',{scale:1.08},15.009);tl.set('#vw',{scale:1.0},17.962);tl.set('#vw',{scale:1.08},19.802);tl.set('#vw',{scale:1.0},22.943);tl.set('#vw',{scale:1.08},25.311);tl.set('#vw',{scale:1.0},27.538);tl.set('#vw',{scale:1.08},29.519);tl.set('#vw',{scale:1.0},30.877);tl.set('#vw',{scale:1.08},33.292);tl.set('#vw',{scale:1.0},36.749);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},1.938);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},3.358);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},5.080);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},6.500);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},8.389);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},9.809);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},17.172);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},18.592);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},20.227);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},21.647);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},26.257);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},27.677);tl.fromTo('#v',{scale:1},{scale:1.06,duration:.32,ease:'power3.out',immediateRender:false},31.042);tl.to('#v',{scale:1,duration:.5,ease:'power2.inOut'},32.462);
+
+tl.fromTo('#tk0',{opacity:0},{opacity:1,duration:.14,ease:'none',immediateRender:false},15.179);typeIn('#tk0 .a span',"Les meilleures id\u00e9es",15.299,.55);typeIn('#tk0 .b span',"sont au cimeti\u00e8re.",15.929,.7);tl.to('#tk0',{opacity:0,duration:.18,ease:'none'},17.799);tl.fromTo('#tk1',{opacity:0},{opacity:1,duration:.14,ease:'none',immediateRender:false},23.953);typeIn('#tk1 .a span',"Des projets. Des envies.",24.073,.55);typeIn('#tk1 .b span',"Jamais lanc\u00e9s.",24.703,.7);tl.to('#tk1',{opacity:0,duration:.18,ease:'none'},26.173);
+(function(){const sp=$$('#choc span'),mid=(sp.length-1)/2;tl.set('#choc',{opacity:1},31.162);tl.fromTo(sp,{opacity:0,x:i=>(mid-i)*18,filter:'blur(10px)'},{opacity:1,x:0,filter:'blur(0px)',duration:.8,ease:IN,immediateRender:false},31.162);tl.to('#choc',{opacity:0,duration:.25},32.312);})();
+gsap.set('#e0 .rail',{scaleY:0});tl.set('#e0',{opacity:1},6.551);tl.fromTo('#e0w0',{opacity:0,x:-60},{opacity:1,x:0,duration:.5,ease:IN,immediateRender:false},6.551);tl.to('#e0 .rail',{scaleY:0.500,duration:.45,ease:MOVE},6.551);tl.fromTo('#e0w1',{opacity:0,x:-60},{opacity:1,x:0,duration:.5,ease:IN,immediateRender:false},9.717);tl.to('#e0 .rail',{scaleY:1.000,duration:.45,ease:MOVE},9.717);tl.to('#e0w0',{opacity:.55,duration:.3},9.717);tl.to('#e0',{opacity:0,x:-30,duration:D_OUT,ease:OUT},11.317);
+cap('#c0',0.172,0.851);cap('#c1',0.851,1.530);cap('#c2',1.530,2.511);cap('#c3',2.511,3.115);cap('#c4',3.115,3.568);cap('#c5',3.568,4.143);cap('#c6',4.143,5.049);cap('#c7',5.049,5.947);cap('#c8',5.947,6.400);cap('#c9',6.400,7.079);cap('#c10',7.079,7.830);cap('#c11',7.830,8.509);cap('#c12',8.509,9.189);cap('#c13',9.189,9.717);cap('#c14',9.717,10.802);cap('#c15',10.802,11.406);cap('#c16',11.406,12.189);cap('#c17',12.189,12.566);cap('#c18',12.566,13.170);cap('#c19',13.170,13.849);cap('#c20',13.849,14.377);cap('#c21',14.377,15.028);cap('#c26',18.064,18.668);cap('#c27',18.668,19.894);cap('#c28',19.894,20.347);cap('#c29',20.347,21.026);cap('#c30',21.026,21.630);cap('#c31',21.630,22.309);cap('#c32',22.309,22.968);cap('#c33',22.968,23.194);cap('#c34',23.194,24.025);cap('#c39',26.604,27.509);cap('#c40',27.509,27.577);cap('#c41',27.577,28.558);cap('#c42',28.558,29.162);cap('#c43',29.162,29.540);cap('#c44',29.540,29.992);cap('#c45',29.992,30.596);cap('#c46',30.596,31.162);cap('#c47',31.162,32.077);cap('#c48',32.077,32.530);cap('#c49',32.530,33.315);cap('#c50',33.315,33.843);cap('#c51',33.843,34.372);cap('#c52',34.372,34.975);cap('#c53',34.975,35.504);cap('#c54',35.504,36.032);cap('#c55',36.032,36.772);cap('#c56',36.772,37.225);cap('#c57',37.225,37.904);cap('#c58',37.904,38.432);cap('#c59',38.432,39.353);
   /* Inserts illustrés */
   INSWIN=[];
   if(cfg.ins){
@@ -521,17 +531,17 @@ cap('#c0',0.182,0.902);cap('#c1',0.902,1.622);cap('#c2',1.622,2.262);cap('#c3',2
   }
 
 /* CTA : barre de recherche dans les 2,6 dernières secondes de parole, puis carte de fin */
-tl.set('#vw',{scale:1.0},44.356);
-tl.to('#dim',{opacity:.12,duration:D_IN},44.356);
-tl.fromTo('#ctaw',{opacity:0,y:60},{opacity:1,y:0,duration:.6,ease:IN,immediateRender:false},44.406);
-(function(){const el=$('#ctat'),w="COURAGE",o={n:0};tl.to(o,{n:w.length,duration:1.1,ease:'none',onUpdate:()=>{el.textContent=w.slice(0,Math.round(o.n));}},44.956);})();
-tl.to('#cta .go',{scale:.88,duration:.12},47.456);tl.to('#cta .go',{scale:1,duration:.3,ease:IN},47.576);
-tl.to('#ctaw',{opacity:0,duration:D_OUT,ease:OUT},48.706);
-tl.to('#dim',{opacity:.74,duration:.4,ease:IN},48.706);
-tl.to(['#topic','#objection'].filter(s=>$(s)),{opacity:0,duration:.3},48.706);
-tl.set('#end',{opacity:1},48.806);
-tl.fromTo('#end .a span,#end .b span',{yPercent:110},{yPercent:0,duration:.42,ease:IN,stagger:.07,immediateRender:false},48.806);
-tl.fromTo('#end .thread',{scaleX:0},{scaleX:1,duration:.45,ease:MOVE,immediateRender:false},49.056);
-tl.to('#dim',{opacity:1,duration:.55,ease:'power1.in'},49.436);  /* fondu au noir avant la fin de l'image */
+tl.set('#vw',{scale:1.0},36.653);
+tl.to('#dim',{opacity:.12,duration:D_IN},36.653);
+tl.fromTo('#ctaw',{opacity:0,y:60},{opacity:1,y:0,duration:.6,ease:IN,immediateRender:false},36.703);
+(function(){const el=$('#ctat'),w="COURAGE",o={n:0};tl.to(o,{n:w.length,duration:1.1,ease:'none',onUpdate:()=>{el.textContent=w.slice(0,Math.round(o.n));}},37.253);})();
+tl.to('#cta .go',{scale:.88,duration:.12},39.753);tl.to('#cta .go',{scale:1,duration:.3,ease:IN},39.873);
+tl.to('#ctaw',{opacity:0,duration:D_OUT,ease:OUT},41.003);
+tl.to('#dim',{opacity:.74,duration:.4,ease:IN},41.003);
+tl.to(['#topic','#objection'].filter(s=>$(s)),{opacity:0,duration:.3},41.003);
+tl.set('#end',{opacity:1},41.403);
+tl.fromTo('#end .a span,#end .b span',{yPercent:110},{yPercent:0,duration:.42,ease:IN,stagger:.07,immediateRender:false},41.403);
+tl.fromTo('#end .thread',{scaleX:0},{scaleX:1,duration:.45,ease:MOVE,immediateRender:false},41.653);
+tl.to('#dim',{opacity:1,duration:.55,ease:'power1.in'},41.733);  /* fondu au noir avant la fin de l'image */
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
 </script></body></html>
