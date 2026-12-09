@@ -96,9 +96,8 @@
   ]
  ],
  "cta": "TIMIDE",
- "vhook": "wave",
- "opening": "band",
- "hook_style": "inverse",
+ "opening": "top",
+ "hook_style": "classic",
  "enum": [
   {
    "t": {
@@ -153,10 +152,36 @@
    "n": 1
   },
   "text": "TIMIDE",
-  "d": 1.4
+  "d": 1.4,
+  "behind": false
  },
  "act": [
   "Le message est prêt.",
   "Envoie-le aujourd'hui."
+ ],
+ "preset": "s1v4",
+ "flash": [],
+ "cta_kind": "dm",
+ "takeover": [
+  {
+   "t": {
+    "word": "voix,",
+    "off": -0.4
+   },
+   "a": "Je n'aimais pas ma voix.",
+   "b": "Je bégayais.",
+   "d": 2.4,
+   "bg": "nuit"
+  },
+  {
+   "t": {
+    "word": "forme",
+    "off": -0.2
+   },
+   "a": "Aujourd'hui,",
+   "b": "je forme des personnes.",
+   "d": 2.4,
+   "bg": "cyan"
+  }
  ]
 }

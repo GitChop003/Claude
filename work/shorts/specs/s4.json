@@ -74,12 +74,6 @@
   ]
  ],
  "cta": "COURAGE",
- "vhook": {
-  "style": "iris",
-  "cx": 474,
-  "cy": 880,
-  "r": 285
- },
  "opening": "top",
  "hook_style": "classic",
  "hook_top": 360,
@@ -106,28 +100,41 @@
    "hold": 1.6
   }
  ],
- "flash": [
-  {
-   "t": {
-    "word": "meilleures",
-    "n": 2
-   },
-   "lab": "",
-   "a": "Les meilleures idées",
-   "b": "sont au cimetière.",
-   "d": 2.8,
-   "bg": "dark"
-  }
- ],
+ "flash": [],
  "choc": {
   "at": {
    "word": "courage"
   },
   "text": "COURAGE",
-  "d": 1.4
+  "d": 1.4,
+  "behind": false
  },
  "act": [
   "Ton idée mérite de vivre.",
   "Lance-la, même avec la peur."
+ ],
+ "preset": "s1v4",
+ "cta_kind": "comment",
+ "takeover": [
+  {
+   "t": {
+    "word": "meilleures",
+    "n": 2
+   },
+   "a": "Les meilleures idées",
+   "b": "sont au cimetière.",
+   "d": 2.8,
+   "bg": "nuit"
+  },
+  {
+   "t": {
+    "word": "envies.",
+    "off": -0.6
+   },
+   "a": "Des projets. Des envies.",
+   "b": "Jamais lancés.",
+   "d": 2.4,
+   "bg": "cyan"
+  }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "id": "s6",
  "title": "N'attends pas janvier",
- "rush_note": "0781 + 0782 : textes récités en plusieurs prises (meilleure prise gardée) ; date du 2 novembre retirée ; « ça m'a empêché de… » (sens ambigu) écarté. À publier avant fin décembre.",
+ "rush_note": "0781 + 0782 : textes récités en plusieurs prises (meilleure prise gardée) ; date du 2 novembre retirée ; « ça m'a empêché de… » (sens ambigu) écarté. À publier avant fin décembre. Compte à rebours « 60 jours » retiré (date dépassée).",
  "clips": [
   {
    "rush": "0781",
@@ -64,26 +64,9 @@
   ]
  ],
  "cta": "JANVIER",
- "vhook": {
-  "style": "countdown",
-  "from": 365,
-  "to": 60,
-  "label": "jours avant 2027"
- },
- "opening": "band",
+ "opening": "top",
  "hook_style": "classic",
- "flash": [
-  {
-   "t": {
-    "word": "souvent"
-   },
-   "lab": "",
-   "a": "En janvier,",
-   "b": "rien ne se passe.",
-   "d": 2.6,
-   "bg": "dark"
-  }
- ],
+ "flash": [],
  "enum": [
   {
    "t": {
@@ -118,10 +101,34 @@
    "word": "l'action"
   },
   "text": "ACTION",
-  "d": 1.3
+  "d": 1.3,
+  "behind": false
  },
  "act": [
   "N'attends pas janvier.",
   "Commence cette semaine."
+ ],
+ "preset": "s1v4",
+ "cta_kind": "comment",
+ "takeover": [
+  {
+   "t": {
+    "word": "souvent"
+   },
+   "a": "En janvier,",
+   "b": "rien ne se passe.",
+   "d": 2.6,
+   "bg": "nuit"
+  },
+  {
+   "t": {
+    "word": "appliquant,",
+    "off": -0.6
+   },
+   "a": "On apprend en appliquant.",
+   "b": "Pas en restant.",
+   "d": 2.6,
+   "bg": "cyan"
+  }
  ]
 }
